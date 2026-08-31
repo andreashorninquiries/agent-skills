@@ -1,0 +1,292 @@
+<title>UltraVision to ONDE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+
+<style>
+  /* Single-theme by intent: this sits inside a dark advisory deck, so every
+     colour is painted explicitly and nothing borrows the host ground. */
+  :root {
+    --bg: #0A0C11;
+    --card: #11151C;
+    --card-2: #0D1016;
+    --border: #1E2531;
+    --border-soft: #171D27;
+    --ink: #E9EBEF;
+    --ink-2: #A4ABB9;
+    --ink-3: #7C8494;
+    --accent: #5B8CFF;
+    --accent-dim: #38508F;
+    --panel: #05070B;
+    --go: #6FD69A;
+    --no: #FF8A66;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .stage { min-height: 100vh; display: grid; place-items: center; padding: clamp(10px, 2vw, 30px); }
+  .frame { width: 100%; max-width: 1680px; container-type: inline-size; }
+  .slide { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+
+  /* ---- wide: a true 16:9 slide, scaled in cqi ---- */
+  @container (min-width: 900px) {
+    .slide { aspect-ratio: 16 / 9; display: grid; grid-template-rows: auto 1fr auto; }
+    .head { padding: 1.6cqi 2.6cqi 1.15cqi; }
+    .eyebrow { font-size: .76cqi; letter-spacing: .2em; }
+    .headline { font-size: 3.05cqi; margin: .2em 0 .18em; }
+    .deck { font-size: .99cqi; max-width: 82cqi; }
+    .main { padding: 0 2.6cqi; grid-template-columns: 1.34fr 1fr; gap: 1.3cqi; }
+    .card { padding: 1.15cqi 1.3cqi 1.05cqi; }
+    .card-tag { font-size: .74cqi; letter-spacing: .17em; }
+    .card-name { font-size: 1.5cqi; }
+    .card-note { font-size: .8cqi; }
+    .agenda { gap: .42cqi; margin-top: .85cqi; }
+    .agenda li { font-size: .88cqi; gap: .85cqi; }
+    .t { font-size: .8cqi; min-width: 2.1cqi; }
+    .outcome { margin-top: .85cqi; padding-top: .7cqi; }
+    .outcome-tag { font-size: .7cqi; letter-spacing: .17em; margin-bottom: .25cqi; }
+    .outcome p { font-size: .88cqi; }
+    .beats { gap: .46cqi; margin-top: .8cqi; }
+    .beats li { font-size: .88cqi; }
+    .term { font-size: .74cqi; padding: .7cqi .8cqi; margin-top: .8cqi; }
+    .base { padding: 1.1cqi 2.6cqi 1.35cqi; gap: 2.1cqi; }
+    .col h3 { font-size: .7cqi; letter-spacing: .17em; margin-bottom: .58cqi; }
+    .col li { font-size: .82cqi; }
+    .col ul { gap: .38cqi; }
+    .foot { font-size: .72cqi; margin-top: .6cqi; padding-top: .52cqi; }
+  }
+
+  /* ---- narrow: same content, stacked ---- */
+  @container (max-width: 899.98px) {
+    .slide { display: block; }
+    .head { padding: 24px 20px 18px; }
+    .eyebrow { font-size: 10px; letter-spacing: .18em; }
+    .headline { font-size: 34px; margin: 6px 0 8px; }
+    .deck { font-size: 14px; }
+    .main { padding: 0 20px; grid-template-columns: 1fr; gap: 16px; }
+    .card { padding: 18px; }
+    .card-tag { font-size: 10px; letter-spacing: .16em; }
+    .card-name { font-size: 20px; }
+    .card-note { font-size: 12px; }
+    .agenda { gap: 9px; margin-top: 14px; }
+    .agenda li { font-size: 13.5px; gap: 12px; }
+    .t { font-size: 12px; min-width: 30px; }
+    .outcome { margin-top: 14px; padding-top: 12px; }
+    .outcome-tag { font-size: 10px; letter-spacing: .16em; margin-bottom: 4px; }
+    .outcome p { font-size: 13.5px; }
+    .beats { gap: 8px; margin-top: 13px; }
+    .beats li { font-size: 13.5px; }
+    .term { font-size: 11.5px; padding: 12px; margin-top: 13px; }
+    .base { padding: 22px 20px 26px; gap: 24px; grid-template-columns: 1fr; }
+    .col h3 { font-size: 10px; letter-spacing: .16em; margin-bottom: 10px; }
+    .col li { font-size: 13px; }
+    .col ul { gap: 7px; }
+    .foot { font-size: 11px; margin-top: 12px; padding-top: 10px; }
+  }
+
+  /* ---- header ---- */
+  .eyebrow {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1em;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    text-transform: uppercase; color: var(--ink-3);
+  }
+  .eyebrow span:first-child { color: var(--accent); }
+
+  .headline {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-weight: 600; line-height: 1; letter-spacing: -.01em;
+    text-wrap: balance; color: var(--ink);
+  }
+  .headline i { font-style: normal; color: var(--accent); }
+
+  .deck { color: var(--ink-2); line-height: 1.5; margin: 0; }
+  .deck b { color: var(--ink); font-weight: 600; }
+
+  /* ---- cards ---- */
+  .main { display: grid; align-items: stretch; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 4px;
+    display: flex; flex-direction: column; min-width: 0;
+  }
+  .card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35em .8em; }
+  .card-tag {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-weight: 500; text-transform: uppercase; color: var(--accent);
+  }
+  .card-note {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    color: var(--ink-3); margin-left: auto;
+  }
+  .card-name { font-weight: 600; line-height: 1.15; margin: .18em 0 0; flex: 1 1 100%; color: var(--ink); }
+
+  .agenda, .beats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .agenda { flex: 1 1 auto; justify-content: space-between; }
+  .agenda li { display: flex; align-items: baseline; line-height: 1.4; color: var(--ink-2); }
+  .agenda b, .beats b { color: var(--ink); font-weight: 600; }
+  .t {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums; color: var(--ink-3);
+    flex: 0 0 auto; text-align: right;
+  }
+
+  .beats li { position: relative; padding-left: 1.05em; line-height: 1.4; color: var(--ink-2); }
+  .beats li::before {
+    content: ""; position: absolute; left: 0; top: .52em;
+    width: .34em; height: .34em; border-radius: 50%; background: var(--accent);
+  }
+
+  .outcome { border-top: 1px solid var(--border-soft); margin-top: auto; }
+  .outcome-tag {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    text-transform: uppercase; color: var(--accent); display: block;
+  }
+  .outcome p { margin: 0; color: var(--ink); line-height: 1.4; }
+
+  .term {
+    background: var(--panel); border: 1px solid var(--border-soft); border-radius: 3px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    line-height: 1.6; color: var(--ink-2); overflow-x: auto;
+  }
+  .term div { white-space: pre; }
+  .term .p { color: var(--ink-3); }
+  .term .go { color: var(--go); }
+  .term .no { color: var(--no); }
+
+  /* ---- base ---- */
+  .base { border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; }
+  .col { min-width: 0; }
+  .col h3 {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-weight: 500; text-transform: uppercase; color: var(--ink-3); margin: 0;
+  }
+  .col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .col li { line-height: 1.42; color: var(--ink-2); }
+  .col li b { color: var(--ink); font-weight: 600; }
+  .col.muted li { color: #8D95A5; }
+
+  .foot {
+    border-top: 1px solid var(--border-soft);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    color: var(--ink-3);
+    display: flex; flex-wrap: wrap; gap: .4em 1.6em;
+  }
+
+  @media print {
+    @page { size: landscape; margin: 6mm; }
+    .stage { min-height: auto; padding: 0; }
+    .frame { max-width: none; }
+    .slide { border: 0; }
+  }
+</style>
+
+<div class="stage">
+ <div class="frame">
+  <article class="slide">
+
+    <header class="head">
+      <div class="eyebrow">
+        <span>Human in the Loop · Advisory</span>
+        <span>AI Enablement — Engineering · Sessions 02–03</span>
+      </div>
+      <h1 class="headline">UltraVision to ONDE<i>.</i></h1>
+      <p class="deck">
+        The case that carries Session 02 end to end, and opens the testing block in Session 03: <b>export a phased-array ultrasonic acquisition to the COFREND/EPRI open format.</b> Customers are asking Eddyfi for it now.
+      </p>
+    </header>
+
+    <section class="main">
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-tag">Session 02</span>
+          <span class="card-note">fills the session · 2h</span>
+          <h2 class="card-name">Requirement to working slice</h2>
+        </div>
+        <ul class="agenda">
+          <li><span class="t">10′</span><span><b>Frame the case.</b> Four documents, no index. Scope one path through both systems</span></li>
+          <li><span class="t">25′</span><span><b>Spec and the clarification gate.</b> The agent lists every decision the spec leaves open, including the ones nobody in the room can answer</span></li>
+          <li><span class="t">20′</span><span><b>Mapping table, fanned out.</b> One subagent per ONDE class. The pairs argue the five uncertain rows</span></li>
+          <li><span class="t">30′</span><span><b>Implement.</b> The agent writes; the pair reviews against the spec, not against the code</span></li>
+          <li><span class="t">20′</span><span><b>Version control as the task chain.</b> Ten tasks become ten commits, a PR and a CI run</span></li>
+          <li><span class="t">15′</span><span><b>Close on green.</b> The conformance checker reports zero errors</span></li>
+        </ul>
+        <div class="outcome">
+          <span class="outcome-tag">Outcome</span>
+          <p>A tested vertical slice and a repeatable agent-first workflow.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-tag">Session 03</span>
+          <span class="card-note">one block · ~25 min</span>
+          <h2 class="card-name">Agent-driven testing, verified against intent</h2>
+        </div>
+        <ul class="beats">
+          <li><b>Re-run Session 02’s file.</b> The checker still says PASS.</li>
+          <li><b>Then the acceptance tests.</b> Seven failures — the probe is 1000× too big, every element index off by one.</li>
+          <li><b>The checker validates the schema.</b> Only tests written from the spec check the intent. HDF5 records no units, so nothing else could have caught this.</li>
+        </ul>
+        <div class="term">
+          <div><span class="p">$</span> python -m onde_check converter.onde</div>
+          <div><span class="go">PASS</span> · 41 groups · 0 errors</div>
+          <div>&nbsp;</div>
+          <div><span class="p">$</span> python -m pytest tests</div>
+          <div><span class="no">7 failed</span>, 11 passed</div>
+        </div>
+        <div class="outcome">
+          <span class="outcome-tag">Outcome</span>
+          <p>A test suite the team can defend, and a rule for when generated tests are not enough.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <footer class="base">
+
+      <div class="col">
+        <h3>How the case covers Session 02</h3>
+        <ul>
+          <li><b>Business case → vertical slice.</b> A finished, tested converter for something customers want now</li>
+          <li><b>Context engineering.</b> Constitution as standing context, spec as task context, mapping table as the knowledge no agent can infer</li>
+          <li><b>Version control.</b> The task chain becomes branches, commits and a reviewed PR</li>
+          <li><b>Subagents.</b> 47 mapping rows fanned across ten ONDE classes, then consolidated by hand</li>
+        </ul>
+      </div>
+
+      <div class="col muted">
+        <h3>Outside this case — needs its own material</h3>
+        <ul>
+          <li>Modernization pilot for the legacy install base</li>
+          <li>Agents in the GitHub workflow: repo instructions, PR review, CI</li>
+          <li>Access, credential and approval guardrails</li>
+          <li style="color:var(--ink-2)"><b>The case supplies Session 03’s testing block only.</b> The other three bullets are separate builds</li>
+        </ul>
+      </div>
+
+      <div class="col">
+        <h3>Why this case and not a toy</h3>
+        <ul>
+          <li><b>Real.</b> ONDE is a published COFREND/EPRI format. The request came from Eddyfi’s customers, not from us</li>
+          <li><b>Finishable.</b> One sectorial scan on one plate. About 250 lines</li>
+          <li><b>Unverifiable by eye.</b> A wrong file opens cleanly and passes the format’s own validator. That is the lesson</li>
+        </ul>
+        <div class="foot">
+          <span>6–14 developers, in pairs</span>
+          <span>Runnable starter kit · 5-min install</span>
+        </div>
+      </div>
+
+    </footer>
+
+  </article>
+ </div>
+</div>
