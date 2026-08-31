@@ -28,8 +28,8 @@ s.addText([
 
 s.addText([
   {text:'The case that carries Session 02 end to end, and opens the testing block in Session 03: ', options:{color:INK2}},
-  {text:'export a phased-array ultrasonic acquisition to the COFREND/EPRI open format.', options:{color:INK, bold:true}},
-  {text:' Customers are asking Eddyfi for it now.', options:{color:INK2}},
+  {text:'export a phased-array ultrasonic acquisition to the COFREND/EPRI open format', options:{color:INK, bold:true}},
+  {text:' — File → Save as → ONDE. Customers are asking for it, and the full exporter is weeks of work by hand.', options:{color:INK2}},
 ], {x:L, y:1.16, w:11.9, h:0.44, fontFace:SANS, fontSize:10.5, lineSpacingMultiple:1.15,
     margin:0, valign:'top', isTextBox:true});
 
@@ -140,7 +140,7 @@ function blocks(x, rows, bodyColor, leadColor) {
 
 colHead(X1, 'HOW THE CASE COVERS SESSION 02');
 blocks(X1, [
-  ["Business case → vertical slice.","A finished, tested converter for something customers want now",2],
+  ["Business case → vertical slice.","One Save-as-ONDE path, finished and tested inside the session",2],
   ["Context engineering.","Standing context (constitution), task context (spec), domain knowledge (mapping table)",2],
   ["Version control.","The task chain becomes branches, commits and a reviewed PR",2],
   ["Subagents.","47 mapping rows fanned across ten ONDE classes, then consolidated by hand",2],
@@ -157,7 +157,7 @@ blocks(X2, [
 colHead(X3, 'WHY THIS CASE AND NOT A TOY');
 const endY = blocks(X3, [
   ["Real.","ONDE is a published COFREND/EPRI format. The request came from Eddyfi’s customers, not from us",2],
-  ["Finishable.","One sectorial scan, one plate, about 250 lines",2],
+  ["Finishable.","The full exporter is weeks of work. One scan on one plate is one session",2],
   ["Unverifiable by eye.","A wrong file opens cleanly and passes the format’s own validator. That is the lesson",2],
 ], INK2, INK);
 s.addShape(pres.ShapeType.line, {x:X3, y:endY+0.03, w:W3, h:0, line:{color:SOFT, width:0.75}});
