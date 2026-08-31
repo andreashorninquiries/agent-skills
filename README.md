@@ -39,6 +39,7 @@ New here? Start with `/visual-plan` and `/quick-recap`. They pay off on day one.
 | `/quick-recap` | Adds a one-line status to every response — green (done), yellow (do one thing), red (blocked). | You want every reply to end with a clear signal. |
 | `/read-the-damn-docs` | Forces a web search of the real, current docs before acting on installs, APIs, limits, deploys. | Anything touches an external tool that changes often. |
 | `/stay-within-limits` | Checks usage before big work and pauses near the limit, leaving a clean plan to resume. | You run long or parallel sessions and don't want to hit a wall mid-task. |
+| `/spec-driven` | Runs the full loop — constitution, spec, clarify, plan, tasks, implement, verify — before any code is written. | Wrong output would still be valid: conversions, migrations, pricing, compliance. |
 
 ### Spend the expensive model wisely
 
@@ -59,6 +60,16 @@ Different from the ready-made set above: these are foundational workflows you bu
 | `memory` | Carries project knowledge across sessions; verified against the current code. | Work spans days or weeks, or you switch between several repos. |
 | `code-review` | Reviews generated code as a draft — requirement match, edge cases, tests, fit. | Anything important heads for merge, especially auth, payments, migrations. |
 | `frontend-design` | Guides hierarchy, states, responsiveness, and the design system before final UI. | The output is visual: dashboards, landing pages, admin panels, docs. |
+
+---
+
+## Trainings
+
+Longer, hands-on material built around a single real case rather than a single habit.
+
+| Training | What it is | Length |
+|---|---|---|
+| [`spec-driven-dev-onde`](trainings/spec-driven-dev-onde/) | A complete workshop on spec-driven development: participants specify a phased-array ultrasound file converter, let an agent implement it, then watch a fully conformant output file fail seven of their own acceptance tests. Runnable starter kit, reference solution, facilitator run sheet. | 4 hours |
 
 ---
 
