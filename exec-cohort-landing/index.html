@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI for Business Transformation: Generative AI, Agentic AI and Beyond</title>
+<meta name="description" content="A six week online programme from Imperial Executive Education. Integrate generative and agentic AI into strategy, operations and decision-making.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #002147;
+    --navy-deep: #001330;
+    --ink: #1a1f2b;
+    --muted: #5b6474;
+    --line: #dfe4ec;
+    --paper: #f6f7f9;
+    --white: #ffffff;
+    --accent: #0091d4;
+    --accent-dark: #0069a3;
+    --gold: #c9a227;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; margin: 0 0 .5em; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); color: var(--navy); }
+  h3 { font-size: 1.2rem; color: var(--navy); }
+  p { margin: 0 0 1em; }
+  a { color: var(--accent-dark); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .eyebrow {
+    display: inline-block; font-size: .78rem; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+  }
+  .btn {
+    display: inline-block; padding: 14px 26px; border-radius: 4px; font-weight: 600;
+    text-decoration: none; font-size: .95rem; transition: background .15s, color .15s, border-color .15s;
+  }
+  .btn-primary { background: var(--accent); color: var(--white); border: 2px solid var(--accent); }
+  .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,.6); }
+  .btn-outline:hover { border-color: var(--white); }
+  .btn-outline.dark { color: var(--navy); border-color: var(--navy); }
+  .btn-outline.dark:hover { background: var(--navy); color: var(--white); }
+
+  /* Header */
+  header.site {
+    position: sticky; top: 0; z-index: 20; background: var(--white);
+    border-bottom: 1px solid var(--line);
+  }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { font-family: var(--serif); font-weight: 600; color: var(--navy); text-decoration: none; font-size: 1.05rem; }
+  .brand span { display: block; font-family: var(--sans); font-weight: 500; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  nav.top a { color: var(--ink); text-decoration: none; font-size: .9rem; font-weight: 500; margin-left: 22px; }
+  nav.top a:hover { color: var(--accent-dark); }
+  nav.top .btn { padding: 10px 18px; margin-left: 26px; }
+  @media (max-width: 860px) { nav.top a:not(.btn) { display: none; } }
+
+  /* Hero */
+  .hero {
+    background: radial-gradient(1200px 600px at 85% -10%, #0b4a86 0%, var(--navy) 45%, var(--navy-deep) 100%);
+    color: var(--white); padding: 88px 0 72px; position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: auto -10% -40% auto; width: 520px; height: 520px;
+    border-radius: 50%; border: 1px solid rgba(255,255,255,.12); pointer-events: none;
+  }
+  .hero .eyebrow { color: #8fd0f5; }
+  .hero h1 { color: var(--white); max-width: 15ch; }
+  .hero .lede { font-size: 1.15rem; max-width: 62ch; color: #d6e1ee; margin: 20px 0 32px; }
+  .hero .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  /* Facts bar */
+  .facts { background: var(--paper); border-bottom: 1px solid var(--line); }
+  .facts .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; }
+  .fact { padding: 26px 24px 26px 0; border-right: 1px solid var(--line); }
+  .fact:last-child { border-right: 0; }
+  .fact .k { font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .fact .v { font-family: var(--serif); font-size: 1.3rem; color: var(--navy); margin-top: 4px; }
+  .fact .s { font-size: .82rem; color: var(--muted); margin-top: 2px; }
+  @media (max-width: 720px) { .fact { border-right: 0; border-bottom: 1px solid var(--line); padding: 18px 0; } .fact:last-child { border-bottom: 0; } }
+
+  /* Sections */
+  section { padding: 80px 0; }
+  section.alt { background: var(--paper); }
+  .two { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: start; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; gap: 32px; } }
+  .prose p { font-size: 1.05rem; color: #2b3240; }
+  .card {
+    background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 28px;
+  }
+  .card.navy { background: var(--navy); color: var(--white); border-color: var(--navy); }
+  .card.navy h3 { color: var(--white); }
+  .card.navy p { color: #d6e1ee; }
+  .card ul { padding-left: 1.2em; margin: 0; }
+  .card li { margin: 8px 0; }
+
+  /* Curriculum */
+  .modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 28px; }
+  .module { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 26px; position: relative; }
+  .module .n { font-family: var(--serif); font-size: 2rem; color: var(--accent); line-height: 1; margin-bottom: 10px; }
+  .module h3 { font-size: 1.1rem; }
+  .module p { color: var(--muted); font-size: .95rem; margin: 0; }
+  .module.capstone { border-color: var(--gold); background: #fffbf0; }
+  .module.capstone .n { color: var(--gold); }
+
+  /* Audience */
+  .audience { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 24px; }
+  .who { border-top: 3px solid var(--accent); background: var(--white); border-radius: 0 0 8px 8px; padding: 22px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .who h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .who p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  /* Faculty */
+  .faculty { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+  @media (max-width: 760px) { .faculty { grid-template-columns: 1fr; } }
+  .prof { display: grid; grid-template-columns: 84px 1fr; gap: 20px; align-items: start; }
+  .avatar {
+    width: 84px; height: 84px; border-radius: 50%; background: var(--navy); color: var(--white);
+    display: grid; place-items: center; font-family: var(--serif); font-size: 1.5rem; font-weight: 600;
+  }
+  .prof .role { color: var(--accent-dark); font-weight: 600; font-size: .9rem; margin-bottom: 8px; }
+  .prof p { font-size: .95rem; color: #2b3240; }
+
+  /* Experience list */
+  .exp { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 24px; }
+  .exp div { padding: 20px; border-left: 2px solid var(--accent); background: var(--white); }
+  .exp strong { display: block; color: var(--navy); margin-bottom: 4px; }
+  .exp span { color: var(--muted); font-size: .93rem; }
+
+  /* Certificate */
+  .cert { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  @media (max-width: 860px) { .cert { grid-template-columns: 1fr; } }
+  .cert-visual {
+    border: 1px solid var(--line); border-radius: 8px; padding: 36px; background: var(--white);
+    box-shadow: 0 20px 50px rgba(0,33,71,.08); text-align: center;
+  }
+  .cert-visual .seal { width: 70px; height: 70px; border-radius: 50%; margin: 0 auto 18px; background: var(--gold); display: grid; place-items: center; color: var(--white); font-family: var(--serif); font-size: 1.4rem; }
+  .cert-visual .t { font-family: var(--serif); font-size: 1.3rem; color: var(--navy); }
+  .cert-visual .sub { color: var(--muted); font-size: .9rem; margin-top: 8px; }
+
+  /* Fees */
+  .fee-box { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 30px; margin-top: 24px; }
+  .fee-box .amt { font-family: var(--serif); font-size: 2.4rem; color: var(--navy); line-height: 1; }
+  .fee-box .note { color: var(--muted); font-size: .9rem; max-width: 52ch; }
+
+  /* CTA */
+  .cta { background: var(--navy); color: var(--white); padding: 80px 0; text-align: center; }
+  .cta h2 { color: var(--white); }
+  .cta p { color: #d6e1ee; max-width: 60ch; margin: 0 auto 28px; }
+
+  footer { padding: 36px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">Imperial Executive Education <span>Imperial College Business School</span></a>
+    <nav class="top">
+      <a href="#overview">Overview</a>
+      <a href="#curriculum">Curriculum</a>
+      <a href="#who">Who it's for</a>
+      <a href="#faculty">Faculty</a>
+      <a href="#certificate">Certificate</a>
+      <a class="btn btn-primary" href="#apply">Apply now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Online programme · 6 weeks · Non-credit bearing</span>
+      <h1>AI for Business Transformation: Generative AI, Agentic AI and Beyond</h1>
+      <p class="lede">The AI for Business Transformation: Generative AI, Agentic AI and Beyond programme is expertly designed to equip you with the knowledge and skills needed to effectively integrate AI and generative AI into your business strategies.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#apply">Apply now</a>
+        <a class="btn btn-outline" href="#curriculum">Explore the curriculum</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact"><div class="k">Start date</div><div class="v">10 December 2026</div><div class="s">Ends 4 February 2027</div></div>
+      <div class="fact"><div class="k">Duration</div><div class="v">6 weeks</div><div class="s">Online</div></div>
+      <div class="fact"><div class="k">Format</div><div class="v">Live &amp; self-paced</div><div class="s">Live online sessions, video lectures, assignments</div></div>
+      <div class="fact"><div class="k">Outcome</div><div class="v">Digital Certificate</div><div class="s">Verified, issued by Imperial</div></div>
+    </div>
+  </div>
+
+  <section id="overview">
+    <div class="wrap two">
+      <div class="prose">
+        <span class="eyebrow">Programme overview</span>
+        <h2>Move beyond AI awareness into action</h2>
+        <p>This six week online programme draws on expertise from Imperial faculty, industry experts and case studies. It features hands-on modules for practical learning and opportunities for interactive engagement, and strategic thinking. You will experience live online teaching sessions, video lectures, interactive activities and assignments whilst receiving personal support from a dedicated Learning Team.</p>
+        <p>Throughout this programme, you will explore AI not merely as an automation tool but as a strategic enabler that transforms business operations, enhances innovation capabilities, and advances your career in an AI-driven world. Review cutting-edge developments in advanced technologies such as generative AI and digital twins and study their business applications.</p>
+        <p>The programme explores AI evolution and underlying mechanisms, emphasises prompt engineering to optimise generative AI outputs, and shares best practices for automating workflows, boosting creativity, and accelerating innovation across industries.</p>
+        <p>You will finish the programme prepared to implement your learnings, and with a verified Digital Certificate.</p>
+      </div>
+      <aside>
+        <div class="card navy">
+          <h3>Key takeaways</h3>
+          <p>The programme empowers leaders to move beyond AI awareness into action, integrating generative and agentic AI into strategy, operations and decision-making to drive innovation and competitive advantage in an AI-first world.</p>
+        </div>
+        <div class="card" style="margin-top:18px">
+          <h3>Live sessions</h3>
+          <p style="margin:0;color:var(--muted)">Live Sessions explore how agentic AI can streamline business workflows, enhance decision-making and support operational efficiency. Participants learn practical approaches to governing AI safely and responsibly and understand how organisations can integrate agentic AI into teams and everyday work.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="curriculum" class="alt">
+    <div class="wrap">
+      <span class="eyebrow">Curriculum</span>
+      <h2>Six weeks. From foundations to an AI implementation proposal.</h2>
+      <p style="max-width:70ch;color:var(--muted)">The six-week curriculum covers AI ethical considerations, alongside strategic integration and implementation, equipping participants to lead responsible and effective AI-driven initiatives in their organisations.</p>
+      <div class="modules">
+        <div class="module">
+          <div class="n">01</div>
+          <h3>Generative AI, agentic AI and intelligent systems</h3>
+          <p>Introduces core concepts in machine learning and data fundamentals, and the evolution and underlying mechanisms of AI.</p>
+        </div>
+        <div class="module">
+          <div class="n">02</div>
+          <h3>Prompt engineering</h3>
+          <p>Optimise generative AI outputs, boost creativity and accelerate innovation across industries.</p>
+        </div>
+        <div class="module">
+          <div class="n">03</div>
+          <h3>Automation workflows</h3>
+          <p>How AI can evolve to coordinate and execute actions, linking to agentic AI where autonomous agents plan, reason and collaborate across workflows.</p>
+        </div>
+        <div class="module">
+          <div class="n">04</div>
+          <h3>Strategic integration and implementation</h3>
+          <p>Integrate generative and agentic AI into strategy, operations and decision-making. Cutting-edge developments such as digital twins and their business applications.</p>
+        </div>
+        <div class="module">
+          <div class="n">05</div>
+          <h3>Ethics and regulations when using AI</h3>
+          <p>Practical approaches to governing AI safely and responsibly, and how organisations integrate agentic AI into teams and everyday work.</p>
+        </div>
+        <div class="module capstone">
+          <div class="n">06</div>
+          <h3>Capstone project</h3>
+          <p>Apply AI to an industry-specific business problem and develop a practical AI-driven solution, resulting in a comprehensive AI implementation proposal aligned with your role.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="who">
+    <div class="wrap">
+      <span class="eyebrow">Who is this programme for?</span>
+      <h2>For technical and non-technical leaders alike</h2>
+      <p style="max-width:70ch;color:var(--muted)">The programme is ideal for both technical and non-technical professionals looking to leverage AI for enhanced decision-making and leadership. It is suitable for leaders including, but not limited to:</p>
+      <div class="audience">
+        <div class="who"><h3>Executive leaders</h3><p>Including founders and other C-Suite professionals, who want to drive innovation and scale their businesses with strategic AI integration.</p></div>
+        <div class="who"><h3>Innovation and strategy leaders</h3><p>Focused on optimising business processes and improving efficiency through AI interventions.</p></div>
+        <div class="who"><h3>Functional leaders in marketing and sales</h3><p>Looking to harness AI for personalised customer insights and engagement.</p></div>
+        <div class="who"><h3>Head talent managers</h3><p>Seeking to automate, streamline and enhance talent management with AI.</p></div>
+        <div class="who"><h3>Consultants</h3><p>Who want to develop AI strategies to guide clients through digital transformation.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="alt">
+    <div class="wrap">
+      <span class="eyebrow">Learning experience</span>
+      <h2>How you will learn</h2>
+      <div class="exp">
+        <div><strong>Live online teaching sessions</strong><span>Expert-led immersive sessions with Imperial faculty and industry experts.</span></div>
+        <div><strong>Video lectures and interactive activities</strong><span>Hands-on modules for practical learning and strategic thinking.</span></div>
+        <div><strong>Peer discussions and live office hours</strong><span>Opportunities for interactive engagement with a global cohort.</span></div>
+        <div><strong>Assignments and case studies</strong><span>Real-world cases drawn from across industries.</span></div>
+        <div><strong>Dedicated Learning Team</strong><span>Personal support throughout the six weeks.</span></div>
+        <div><strong>Capstone project</strong><span>A comprehensive AI implementation proposal aligned to your business role.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faculty">
+    <div class="wrap">
+      <span class="eyebrow">Programme faculty</span>
+      <h2>Learn from Imperial's leading voices in AI and strategy</h2>
+      <div class="faculty">
+        <div class="prof">
+          <div class="avatar">CT</div>
+          <div>
+            <h3>Chris Tucci</h3>
+            <div class="role">Professor of Digital Strategy and Innovation, Imperial College Business School</div>
+            <p>Chris Tucci is Professor of Digital Strategy and Innovation at Imperial College Business School and Co-Director of IX, Imperial College's initiative in artificial intelligence. He received his Ph.D. in Management from MIT's Sloan School of Management and was an industrial computer scientist involved in developing Internet protocols and applying artificial intelligence tools.</p>
+          </div>
+        </div>
+        <div class="prof">
+          <div class="avatar">IR</div>
+          <div>
+            <h3>Islem Rekik</h3>
+            <div class="role">Associate Professor, Department of Computing, Imperial College London</div>
+            <p>Islem Rekik is Associate Professor in the Department of Computing, specialising in machine learning and AI. She is the Director of the Brain and Signal Research and Analysis (BASIRA) laboratory and has led over 90 pioneering research projects at the intersection of AI and healthcare, with a particular emphasis on brain imaging and neuroscience.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certificate" class="alt">
+    <div class="wrap cert">
+      <div>
+        <span class="eyebrow">Certificate</span>
+        <h2>A verified Digital Certificate from Imperial</h2>
+        <p>Upon successful completion of the programme, you will receive a smart digital certificate. You will finish the programme prepared to implement your learnings, and with a verified Digital Certificate from Imperial Executive Education.</p>
+        <p style="color:var(--muted)">This programme is non-credit bearing. It can also be combined with the Digital Transformation Leadership Programme as part of a multiprogramme learning journey, with one certificate for each programme and one for completing the combined journey.</p>
+      </div>
+      <div class="cert-visual">
+        <div class="seal">✓</div>
+        <div class="t">AI for Business Transformation: Generative AI, Agentic AI and Beyond</div>
+        <div class="sub">Verified Digital Certificate · Imperial College Business School Executive Education</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fees">
+    <div class="wrap">
+      <span class="eyebrow">Fees and payment</span>
+      <h2>Programme fee</h2>
+      <div class="fee-box">
+        <div>
+          <div class="amt">£1,650</div>
+          <div class="note" style="margin-top:6px">Fee as listed for the June–September 2026 cohort. Fees may vary by cohort.</div>
+        </div>
+        <div class="note">The programme fee is inclusive of any taxes with the exception of GST for Singapore residents. Flexible payment options and instalment payments are available. Imperial partners with loan partners to offer flexible and transparent loan options.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apply" class="cta">
+    <div class="wrap">
+      <h2>Lead responsible, effective AI-driven initiatives in your organisation</h2>
+      <p>Six weeks. Live sessions with Imperial faculty. A capstone proposal you can take straight back to your business. Applications for the 10 December 2026 cohort are open.</p>
+      <div class="actions" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-primary" href="https://execed-online.imperial.ac.uk/ai-for-business-transformation">Apply now</a>
+        <a class="btn btn-outline" href="https://execed-online.imperial.ac.uk/ai-for-business-transformation">Download brochure</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>AI for Business Transformation: Generative AI, Agentic AI and Beyond · Imperial Executive Education</div>
+    <div>Cohort landing page. Programme content reproduced from the official <a href="https://execed-online.imperial.ac.uk/ai-for-business-transformation">Imperial programme page</a>.</div>
+  </div>
+</footer>
+
+</body>
+</html>
