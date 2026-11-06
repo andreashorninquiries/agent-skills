@@ -1,0 +1,27 @@
+{
+  "pass": true,
+  "errors": [],
+  "warnings": [],
+  "info": {
+    "content_bbox": [
+      128,
+      113,
+      1069,
+      576
+    ],
+    "headline_words": 6,
+    "headline_chars": 33,
+    "empty_ratio": 0.933,
+    "ocr_small": [
+      "THOUGHT LOOP",
+      "The honest math",
+      "behind Al agents.",
+      "What the pilot budget never shows.",
+      "oo HUMAN IN THE LOOP",
+      "hitl.es"
+    ],
+    "headline_words_readable_at_350px": "5/6"
+  },
+  "file": "/Users/andi/.claude/skills/hitl-thumbnail/samples/hitl-thumb-statement-sample.png",
+  "proof": "/Users/andi/.claude/skills/hitl-thumbnail/samples/hitl-thumb-statement-sample-proof.png"
+}

@@ -1,0 +1,74 @@
+[
+ {
+  "format": "square",
+  "surface": "dark",
+  "slug": "sample-carousel",
+  "eyebrow": "Carousel \u00b7 3 slides",
+  "title": "The agentic stack, in three layers.",
+  "lead": "What you need before an agent touches a real workflow.",
+  "align": "flex-end",
+  "blocks": []
+ },
+ {
+  "format": "square",
+  "eyebrow": "The stack",
+  "title": "Build from the bottom up.",
+  "blocks": [
+   {
+    "type": "layers",
+    "highlight": 0,
+    "items": [
+     {
+      "title": "Governance",
+      "text": "Owner, log, kill switch"
+     },
+     {
+      "title": "Orchestration",
+      "text": "Tools, memory, checkpoints"
+     },
+     {
+      "title": "Models",
+      "text": "Swappable, priced per task"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "format": "square",
+  "eyebrow": "The rollout",
+  "title": "Ninety days, four stations.",
+  "blocks": [
+   {
+    "type": "timeline",
+    "items": [
+     {
+      "when": "Week 1",
+      "title": "Baseline",
+      "text": "Hours, errors, cost"
+     },
+     {
+      "when": "Week 3",
+      "title": "Pilot",
+      "text": "One team, real data"
+     },
+     {
+      "when": "Week 8",
+      "title": "Ten users",
+      "text": "Checkpoints tested"
+     },
+     {
+      "when": "Week 13",
+      "title": "Production",
+      "text": "Owner, log, budget"
+     }
+    ]
+   },
+   {
+    "type": "callout",
+    "kicker": "Gate",
+    "text": "No station is skipped. Each one has a named owner."
+   }
+  ]
+ }
+]

@@ -1,0 +1,64 @@
+{
+  "pass": true,
+  "pngs": [
+    "/Users/andi/OS/.claude/skills/hitl-infographic/samples/hitl-ig-sample-carousel-20261001-01.png",
+    "/Users/andi/OS/.claude/skills/hitl-infographic/samples/hitl-ig-sample-carousel-20261001-02.png",
+    "/Users/andi/OS/.claude/skills/hitl-infographic/samples/hitl-ig-sample-carousel-20261001-03.png"
+  ],
+  "pdf": "/Users/andi/OS/.claude/skills/hitl-infographic/samples/hitl-ig-sample-carousel-20261001.pdf",
+  "proof": "/Users/andi/OS/.claude/skills/hitl-infographic/samples/hitl-ig-sample-carousel-20261001-proof.png",
+  "size": "1080x1080 @2x",
+  "pages": [
+    {
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "fit_scale": 1,
+        "min_type_px": {
+          "serif": 74,
+          "sans": 31,
+          "mono": 21
+        },
+        "headline_lines": 2,
+        "title_words": 6,
+        "total_words": 20,
+        "title_readable_on_phone": "5/5"
+      }
+    },
+    {
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "fit_scale": 1,
+        "min_type_px": {
+          "serif": 32,
+          "sans": 22,
+          "mono": 21
+        },
+        "headline_lines": 2,
+        "title_words": 5,
+        "total_words": 21,
+        "title_readable_on_phone": "4/4"
+      }
+    },
+    {
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "fit_scale": 1,
+        "min_type_px": {
+          "serif": 30,
+          "sans": 22,
+          "mono": 17
+        },
+        "headline_lines": 2,
+        "title_words": 4,
+        "total_words": 42,
+        "title_readable_on_phone": "4/4"
+      }
+    }
+  ]
+}

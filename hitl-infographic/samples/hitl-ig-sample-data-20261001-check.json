@@ -1,0 +1,23 @@
+{
+  "pass": false,
+  "pngs": [
+    "/Users/andi/OS/.claude/skills/hitl-infographic/samples/hitl-ig-sample-data-20261001.png"
+  ],
+  "pdf": "/Users/andi/OS/.claude/skills/hitl-infographic/samples/hitl-ig-sample-data-20261001.pdf",
+  "proof": "/Users/andi/OS/.claude/skills/hitl-infographic/samples/hitl-ig-sample-data-20261001-proof.png",
+  "size": "1080x1350 @2x",
+  "pages": [
+    {
+      "pass": false,
+      "errors": [
+        "no QA data came back from Chrome (render did not finish)"
+      ],
+      "warnings": [],
+      "info": {
+        "title_words": 6,
+        "total_words": 75,
+        "title_readable_on_phone": "5/5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+<!doctype html>
+<!--
+  chaos-to-keynote  ·  worked example  ·  built from reference/example-ramble.md against ~/Desktop/2026-goals.md
+  Lint: node scripts/lint-deck.mjs reference/example-deck.html   Render: node scripts/render-deck.mjs reference/example-deck.html --out /tmp/x
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fund the leaders first</title>
+<meta name="description" content="CFO briefing: leader enablement for a DACH telco, built with chaos-to-keynote">
+<style>
+  :root{
+    --navy:#0A1F33;
+    --paper:#FAF6EF;
+    --orange:#E8622C;
+    --ink-70:rgba(10,31,51,.70);
+    --ink-45:rgba(10,31,51,.45);
+    --ink-14:rgba(10,31,51,.14);
+    --paper-70:rgba(250,246,239,.70);
+    --paper-45:rgba(250,246,239,.45);
+    --paper-16:rgba(250,246,239,.16);
+    --sans:"IBM Plex Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+    --w:1280px; --h:720px;
+    --mx:96px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--navy);color:var(--navy);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+  .stage{position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center center}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;padding:72px var(--mx) 120px;background:var(--paper);color:var(--navy)}
+  .slide.is-active{display:flex}
+  .eyebrow{font-size:16px;font-weight:500;line-height:1.3;color:var(--ink-45);margin-bottom:28px}
+  h1.thesis{font-size:64px;font-weight:600;line-height:1.06;letter-spacing:-.022em;max-width:18ch;text-wrap:balance}
+  h2.idea{font-size:54px;font-weight:600;line-height:1.08;letter-spacing:-.02em;max-width:19ch;text-wrap:balance}
+  .support{margin-top:40px;max-width:640px;display:grid;gap:22px}
+  .claim{font-size:22px;line-height:1.45;font-weight:400;padding-left:20px;border-left:2px solid var(--ink-14)}
+  .evidence{display:block;margin-top:6px;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--ink-70)}
+  .accent{color:var(--orange)}
+  .slide[data-type="title"]{background:var(--navy);color:var(--paper);justify-content:flex-end;padding-bottom:150px}
+  .slide[data-type="title"] .eyebrow{color:var(--paper-45)}
+  .slide[data-type="title"] .who{margin-top:44px;font-size:18px;line-height:1.6;color:var(--paper-70)}
+  .slide[data-type="title"] .who strong{color:var(--paper);font-weight:600}
+  .agenda{list-style:none;margin-top:8px;max-width:760px}
+  .agenda li{display:grid;grid-template-columns:56px 1fr;align-items:baseline;padding:18px 0;border-top:1px solid var(--ink-14)}
+  .agenda li:last-child{border-bottom:1px solid var(--ink-14)}
+  .agenda .n{font-family:var(--mono);font-size:15px;color:var(--ink-45);font-variant-numeric:tabular-nums}
+  .agenda .t{font-size:28px;font-weight:500;line-height:1.25}
+  .slide[data-type="number"] .figure{font-size:220px;font-weight:300;line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:8px 0 22px -6px}
+  .slide[data-type="number"] .figure small{font-size:.42em;font-weight:300;letter-spacing:-.02em;margin-left:.06em}
+  .slide[data-type="number"] h2.idea{font-size:34px;max-width:26ch}
+  .slide[data-type="number"] .support{margin-top:24px}
+  .slide[data-type="ask"] .support{max-width:720px}
+  .slide[data-type="ask"] .claim{border-left-color:var(--navy)}
+  .taxi{list-style:none;margin-top:8px;max-width:780px;display:grid;gap:0}
+  .taxi li{font-size:22px;line-height:1.4;color:var(--ink-70);padding:14px 0;border-top:1px solid var(--ink-14)}
+  .taxi li:last-child{border-bottom:1px solid var(--ink-14)}
+  .taxi-note{margin-top:28px;font-size:16px;color:var(--ink-45);max-width:72ch}
+  .horizon{position:absolute;left:var(--mx);right:var(--mx);bottom:84px;height:1px;background:var(--ink-14)}
+  .horizon .tick{position:absolute;top:-3px;margin-left:-3.5px;width:7px;height:7px;border-radius:50%;background:var(--orange);transition:left .45s cubic-bezier(.2,.7,.2,1)}
+  .foot{position:absolute;left:var(--mx);right:var(--mx);bottom:44px;display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:12.5px;line-height:1;color:var(--ink-45)}
+  .foot .mark{color:var(--navy);font-family:var(--sans);font-weight:600;font-size:13px}
+  .foot .goal{color:var(--ink-70)}
+  .foot .goal::before{content:"Goal  ";color:var(--ink-45)}
+  .foot .page{font-variant-numeric:tabular-nums}
+  .slide[data-type="title"] .horizon{background:var(--paper-16)}
+  .slide[data-type="title"] .foot,.slide[data-type="title"] .foot .mark{color:var(--paper-45)}
+  .notes{display:none}
+  body.show-notes .stage{--scale:var(--scale-notes,1)}
+  body.show-notes .slide.is-active .notes{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;max-height:44vh;overflow:auto;background:var(--navy);color:var(--paper);padding:22px 40px 26px;font-size:15px;line-height:1.5;box-shadow:0 -10px 40px rgba(10,31,51,.35)}
+  .notes dl{display:grid;grid-template-columns:110px 1fr;gap:8px 20px;max-width:1100px}
+  .notes dt{font-family:var(--mono);font-size:12px;color:var(--paper-45);padding-top:3px}
+  .notes dd{color:var(--paper)}
+  .notes dd:nth-of-type(3){color:var(--orange)}
+  .hint{position:fixed;top:14px;right:18px;z-index:60;font-family:var(--mono);font-size:11px;color:var(--paper-45);opacity:1;transition:opacity .6s}
+  body.quiet .hint{opacity:0}
+  body.presenter{overflow:auto;background:var(--navy);color:var(--paper);padding:40px 48px}
+  body.presenter .stage,body.presenter .hint{display:none}
+  .pv{max-width:1100px;font-size:18px;line-height:1.5}
+  .pv .pv-now{font-family:var(--mono);font-size:13px;color:var(--paper-45);margin-bottom:12px}
+  .pv h1{font-size:34px;font-weight:600;line-height:1.15;letter-spacing:-.015em;margin-bottom:28px;text-wrap:balance}
+  .pv dl{display:grid;grid-template-columns:120px 1fr;gap:14px 24px;font-size:20px}
+  .pv dt{font-family:var(--mono);font-size:13px;color:var(--paper-45);padding-top:5px}
+  .pv dd:nth-of-type(3){color:var(--orange)}
+  .pv .pv-next{margin-top:40px;padding-top:20px;border-top:1px solid var(--paper-16);color:var(--paper-70);font-size:16px}
+  .pv .pv-next b{color:var(--paper);font-weight:500}
+  .pv .pv-clock{position:fixed;top:40px;right:48px;font-family:var(--mono);font-size:28px;font-variant-numeric:tabular-nums;color:var(--paper-70)}
+  @media print{
+    @page{size:1280px 720px;margin:0}
+    html,body{height:auto;overflow:visible;background:var(--paper)}
+    .hint{display:none}
+    .stage{position:static;transform:none;width:auto;height:auto}
+    .slide{display:flex!important;position:relative;inset:auto;width:1280px;height:720px;page-break-after:always;break-after:page}
+    .notes{display:none!important}
+  }
+  body.handout{overflow:visible;background:#fff}
+  body.handout .stage{position:static;transform:none;width:auto;height:auto}
+  body.handout .hint{display:none}
+  body.handout .hpage{width:210mm;height:297mm;overflow:hidden;padding:14mm 14mm 12mm;background:#fff;color:var(--navy)}
+  body.handout .hpage + .hpage{break-before:page;page-break-before:always}
+  body.handout .frame{width:182mm;overflow:hidden;position:relative;border:1px solid var(--ink-14)}
+  body.handout .frame .slide{display:flex!important;position:absolute;left:0;top:0;inset:auto;width:1280px;height:720px;transform-origin:0 0}
+  body.handout .hnotes{margin-top:9mm;font-size:11pt;line-height:1.5}
+  body.handout .hnotes .hn-title{font-family:var(--mono);font-size:9pt;color:var(--ink-45);margin-bottom:4mm}
+  body.handout .hnotes dl{display:grid;grid-template-columns:28mm 1fr;gap:2.5mm 5mm}
+  body.handout .hnotes dt{font-family:var(--mono);font-size:9pt;color:var(--ink-45);padding-top:1pt}
+  body.handout .hnotes dd:nth-of-type(3){color:var(--orange)}
+  @media (prefers-reduced-motion:reduce){.horizon .tick{transition:none}}
+</style>
+</head>
+<body data-date="24 September 2026">
+<div class="hint">← → navigate · S notes · P presenter · F fullscreen</div>
+
+<div class="stage">
+
+  <section class="slide is-active" data-type="title">
+    <p class="eyebrow">Human in the Loop</p>
+    <h1 class="thesis">The licences are paid for. Whether they get used is decided by 194 people.</h1>
+    <p class="who"><strong>Andreas Horn</strong>, Founder, Human in the Loop<br>CFO briefing, 24 September 2026</p>
+    <aside class="notes"><dl>
+      <dt>Say</dt><dd>You already spend on AI. This is about whether that spend turns into use. I will show where the money goes today, why the usual training will not move it, what does, and one decision for Q4.</dd>
+      <dt>Don't say</dt><dd>Nothing about "AI transformation". Do not mention the cohort product or the newsletter. This room is about their licences, not your business.</dd>
+      <dt>CFO asks</dt><dd>"Why are you the one telling us this and not our vendor?"</dd>
+      <dt>Answer</dt><dd>The vendor is paid per seat. I am paid when the seats get used. Different incentive.</dd>
+    </dl></aside>
+  </section>
+
+  <section class="slide" data-type="agenda">
+    <p class="eyebrow">Agenda</p>
+    <ol class="agenda">
+      <li><span class="n">1</span><span class="t">Where the money already goes</span></li>
+      <li><span class="n">2</span><span class="t">Why training as usual will not move it</span></li>
+      <li><span class="n">3</span><span class="t">What moves it</span></li>
+      <li><span class="n">4</span><span class="t">The decision for Q4</span></li>
+    </ol>
+    <aside class="notes"><dl>
+      <dt>Say</dt><dd>Four stops. Ten minutes to the decision, then it is your meeting.</dd>
+      <dt>Don't say</dt><dd>Do not read the list. Name the arc and move.</dd>
+      <dt>CFO asks</dt><dd>"Is there a number at the end of this?"</dd>
+      <dt>Answer</dt><dd>"Yes. One, on slide eight."</dd>
+    </dl></aside>
+  </section>
+
+  <section class="slide" data-type="number" data-goal="Advisory">
+    <p class="eyebrow">Where the money already goes</p>
+    <div class="figure accent">1.1<small>M€</small></div>
+    <h2 class="idea">Roughly what you already pay per year for Copilot seats, before anyone is trained on them.</h2>
+    <div class="support">
+      <p class="claim">3,000 seats at about 30 € per seat per month. The licences are sunk. Adoption is the only variable left to manage.
+        <span class="evidence">Client figures as dictated: seat count and list price, to be confirmed by procurement.</span></p>
+    </div>
+    <aside class="notes"><dl>
+      <dt>Say</dt><dd>One point one million a year, already committed. I am not here to add to that. I am here about the return on it.</dd>
+      <dt>Don't say</dt><dd>Do not say "wasted". The CFO signed that contract. Say "not yet used". Confirm the seat count with procurement before Thursday so the number is theirs, not yours.</dd>
+      <dt>CFO asks</dt><dd>"Where is that number from?"</dd>
+      <dt>Answer</dt><dd>Seat count and list price from your own team. Procurement can correct it on the spot, the argument holds either way.</dd>
+    </dl></aside>
+  </section>
+
+  <section class="slide" data-type="idea" data-goal="Advisory">
+    <p class="eyebrow">Where the money already goes</p>
+    <h2 class="idea">Adoption follows the leaders, not the seats.</h2>
+    <div class="support">
+      <p class="claim">Where the leaders use the tools in their own work, the teams follow within weeks. Where they do not, seat count changes nothing.
+        <span class="evidence">Based on my experience with about 50 enterprise rollouts, 2023 to 2026.</span></p>
+      <p class="claim">It is a permission problem before it is a tooling problem.
+        <span class="evidence">Same basis. Pattern, not a measured rate.</span></p>
+    </div>
+    <aside class="notes"><dl>
+      <dt>Say</dt><dd>In every rollout I have seen, use spreads from the top down or not at all. Your 194 leaders are the lever, not the 3,000 seats.</dd>
+      <dt>Don't say</dt><dd>Do not quote a percentage here. You do not have one. Keep it as a pattern.</dd>
+      <dt>CFO asks</dt><dd>"Is that a hunch or a measurement?"</dd>
+      <dt>Answer</dt><dd>A pattern across about fifty rollouts, not a measured rate. The program measures it here, that is part of the point.</dd>
+    </dl></aside>
+  </section>
+
+  <section class="slide" data-type="idea" data-goal="Advisory" data-joke>
+    <p class="eyebrow">Why training as usual will not move it</p>
+    <h2 class="idea">Recorded modules get completed. They do not get used.</h2>
+    <div class="support">
+      <p class="claim">Completion rate is the metric that training as usual optimises for. Nothing about it measures whether work changed.
+        <span class="evidence">Based on my experience with about 50 enterprise rollouts.</span></p>
+      <p class="claim">Working assumption for this client: most licences are idle six months after a module-based rollout.
+        <span class="evidence">Not yet measured here. The program baseline in week one replaces this assumption with a number.</span></p>
+    </div>
+    <aside class="notes"><dl>
+      <dt>Say</dt><dd>Your L&amp;D plan optimises completion. Completion certificates are the participation trophies of enterprise software. We need a metric that means someone's Tuesday changed.</dd>
+      <dt>Don't say</dt><dd>Do not attack L&amp;D personally. They may be in the room. The plan is the problem, not the people.</dd>
+      <dt>CFO asks</dt><dd>"So what metric would you use instead?"</dd>
+      <dt>Answer</dt><dd>Active weekly use per leader, measured from the licence admin console, week one against week eight.</dd>
+    </dl></aside>
+  </section>
+
+  <section class="slide" data-type="idea" data-goal="Advisory">
+    <p class="eyebrow">What moves it</p>
+    <h2 class="idea">Build it in the session, or it does not stick.</h2>
+    <div class="support">
+      <p class="claim">Every leader leaves each session with something they made and use the next day. That, not the slides, is what changes behaviour.
+        <span class="evidence">Based on my experience with about 50 enterprise rollouts.</span></p>
+      <p class="claim">This is a rollout with a classroom in it, not a course.
+        <span class="evidence">Framing, not a claim. Nothing to source.</span></p>
+    </div>
+    <aside class="notes"><dl>
+      <dt>Say</dt><dd>Nobody watches their way into a new habit. The leaders build with the tool in the room, on their own work, and walk out with it running.</dd>
+      <dt>Don't say</dt><dd>Do not describe the curriculum. The CFO does not care what is in week three.</dd>
+      <dt>CFO asks</dt><dd>"How much of my leaders' time is this?"</dd>
+      <dt>Answer</dt><dd>About two hours a week for eight weeks, on their own work, so most of it is time they would spend anyway.</dd>
+    </dl></aside>
+  </section>
+
+  <section class="slide" data-type="idea" data-goal="Advisory">
+    <p class="eyebrow">What moves it</p>
+    <h2 class="idea">Eight cohorts, eight weeks, priced per cohort.</h2>
+    <div class="support">
+      <p class="claim">194 leaders in groups of about 25 gives eight cohorts. Per-cohort pricing is deliberate: per head makes it look like training, and it is not.
+        <span class="evidence">Arithmetic from the client's headcount. Cohort size from my own delivery experience.</span></p>
+    </div>
+    <aside class="notes"><dl>
+      <dt>Say</dt><dd>Eight groups of twenty-five, running in parallel over eight weeks. One price for the program, not a per-seat fee that scales the wrong way.</dd>
+      <dt>Don't say</dt><dd>Do not open a negotiation on cohort size here. That is a scoping call, not a board slide.</dd>
+      <dt>CFO asks</dt><dd>"Why not per head? It is easier to compare with our other vendors."</dd>
+      <dt>Answer</dt><dd>Because the comparison would be with training, and the result you are buying is use. Per cohort keeps the incentive on outcome.</dd>
+    </dl></aside>
+  </section>
+
+  <section class="slide" data-type="ask" data-goal="Advisory">
+    <p class="eyebrow">The decision for Q4</p>
+    <h2 class="idea">Approve the eight&#8209;week leader program for 194 leaders, starting November, at 120,000 €.</h2>
+    <div class="support">
+      <p class="claim">That is about 11 percent of one year of the licence spend on slide three, measured against active use per leader in week one and week eight.
+        <span class="evidence">120,000 € against 1.08 M € annual licence spend. Client figures from the memo, to be confirmed by procurement.</span></p>
+    </div>
+    <aside class="notes"><dl>
+      <dt>Say</dt><dd>One decision. Eight weeks, 194 leaders, November start, one hundred twenty thousand. Eleven percent of what the licences already cost you, measured against actual use. Then stop talking.</dd>
+      <dt>Don't say</dt><dd>No joke here. Do not soften it into "a proposal to consider". Do not offer a discount before anyone asks.</dd>
+      <dt>CFO asks</dt><dd>"What if use does not move?"</dd>
+      <dt>Answer</dt><dd>Then you have a measured baseline and a measured result for 11 percent of the licence cost, and a clear case to renegotiate seats. That is worth having either way.</dd>
+    </dl></aside>
+  </section>
+
+  <section class="slide" data-type="taxi">
+    <p class="eyebrow">Ideas from the taxi</p>
+    <ul class="taxi">
+      <li>A newsletter issue on "the licences are sunk, adoption is the variable". Maps to the newsletter goal, wrong room for this deck.</li>
+      <li>A podcast episode, or series, with a CFO on the CFO view of AI spend.</li>
+      <li>Buy transformerz.ai, or stop thinking about it.</li>
+      <li>A German-language cohort. Someone asked again.</li>
+      <li>A maturity score at the start and end of the program. Real, or just nice to have?</li>
+    </ul>
+    <p class="taxi-note">For future Andreas to decide whether past Andreas was onto something or just tired.</p>
+    <aside class="notes"><dl>
+      <dt>Say</dt><dd>Skip this slide in the room. It exists for you, after the meeting.</dd>
+      <dt>Don't say</dt><dd>Do not present any of these to the client. None of them is scoped or priced.</dd>
+      <dt>CFO asks</dt><dd>"Is the maturity score part of the program?"</dd>
+      <dt>Answer</dt><dd>"Not yet. If you want it, it is a scoping question, not a Thursday question."</dd>
+    </dl></aside>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  const params = new URLSearchParams(location.search);
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const key = 'c2k:' + document.title;
+  slides.forEach((s, k) => {
+    const h = document.createElement('div'); h.className = 'horizon'; h.innerHTML = '<div class="tick"></div>';
+    const f = document.createElement('div'); f.className = 'foot';
+    const goal = s.dataset.goal ? '<span class="goal">' + escapeHtml(s.dataset.goal) + '</span>' : '<span></span>';
+    f.innerHTML = '<span class="mark">Human in the Loop</span>' + goal + '<span class="page">' + String(k+1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0') + '</span>';
+    s.appendChild(h); s.appendChild(f);
+    h.querySelector('.tick').style.left = (total > 1 ? (k/(total-1))*100 : 0) + '%';
+  });
+  function escapeHtml(t){ return t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+  if (params.has('handout')) {
+    document.body.classList.add('handout');
+    const pg = document.createElement('style'); pg.textContent = '@page{size:210mm 297mm;margin:0}'; document.head.appendChild(pg);
+    const stage = document.querySelector('.stage');
+    slides.forEach((s, k) => {
+      const page = document.createElement('div'); page.className = 'hpage';
+      const frame = document.createElement('div'); frame.className = 'frame';
+      const notes = s.querySelector('.notes');
+      const hn = document.createElement('div'); hn.className = 'hnotes';
+      const title = (s.querySelector('h1,h2,.eyebrow') || {}).textContent || '';
+      hn.innerHTML = '<div class="hn-title">Slide ' + (k+1) + ' of ' + total + (title ? '  ·  ' + escapeHtml(title.trim()) : '') + '</div>' + (notes ? notes.innerHTML : '');
+      frame.appendChild(s); page.appendChild(frame); page.appendChild(hn);
+      document.body.appendChild(page);
+    });
+    stage.remove();
+    document.querySelectorAll('.frame').forEach(fr => {
+      const w = fr.getBoundingClientRect().width, sc = w / 1280;
+      fr.style.height = (720 * sc) + 'px';
+      fr.querySelector('.slide').style.transform = 'scale(' + sc + ')';
+    });
+    return;
+  }
+  if (params.has('presenter')) {
+    document.body.classList.add('presenter');
+    const pv = document.createElement('div'); pv.className = 'pv'; document.body.appendChild(pv);
+    const t0 = Date.now();
+    function render(){
+      const i = Math.max(0, Math.min(total-1, parseInt(localStorage.getItem(key) || '0', 10)));
+      const s = slides[i], n = slides[i+1];
+      const head = (s.querySelector('h1,h2') || s.querySelector('.eyebrow') || {}).textContent || '';
+      const notes = s.querySelector('.notes');
+      const nextHead = n ? ((n.querySelector('h1,h2') || n.querySelector('.eyebrow') || {}).textContent || '') : 'End of deck';
+      const el = Math.floor((Date.now()-t0)/1000), mm = String(Math.floor(el/60)).padStart(2,'0'), ss = String(el%60).padStart(2,'0');
+      pv.innerHTML = '<div class="pv-clock">' + mm + ':' + ss + '</div>'
+        + '<div class="pv-now">Slide ' + (i+1) + ' of ' + total + (s.dataset.goal ? '  ·  Goal: ' + escapeHtml(s.dataset.goal) : '') + '</div>'
+        + '<h1>' + escapeHtml(head.trim()) + '</h1>' + (notes ? notes.innerHTML : '<p>No notes.</p>')
+        + '<div class="pv-next">Next: <b>' + escapeHtml(nextHead.trim()) + '</b></div>';
+    }
+    window.addEventListener('storage', e => { if (e.key === key) render(); });
+    setInterval(render, 1000);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); bump(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); bump(-1); }
+    });
+    function bump(d){ const i = parseInt(localStorage.getItem(key) || '0', 10); localStorage.setItem(key, String(Math.max(0, Math.min(total-1, i+d)))); render(); }
+    render();
+    return;
+  }
+  let i = 0;
+  const fromHash = parseInt((location.hash || '').replace('#',''), 10);
+  if (!isNaN(fromHash)) i = Math.max(0, Math.min(total-1, fromHash-1));
+  function show(n){
+    i = Math.max(0, Math.min(total-1, n));
+    slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
+    history.replaceState(null, '', '#' + (i+1));
+    try { localStorage.setItem(key, String(i)); } catch(e){}
+  }
+  function move(d){ show(i+d); }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'ArrowDown'){ e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'ArrowUp'){ e.preventDefault(); move(-1); }
+    else if (e.key === 'Home'){ show(0); }
+    else if (e.key === 'End'){ show(total-1); }
+    else if (e.key === 's' || e.key === 'S'){ document.body.classList.toggle('show-notes'); fit(); }
+    else if (e.key === 'f' || e.key === 'F'){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+    else if (e.key === 'p' || e.key === 'P'){ window.open(location.pathname + '?presenter', 'c2k-presenter', 'width=1000,height=720'); }
+  });
+  document.addEventListener('click', e => {
+    if (e.target.closest('.notes') || e.target.closest('.hint')) return;
+    move(e.clientX > window.innerWidth/2 ? 1 : -1);
+  });
+  let tx = null;
+  document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', e => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 40) move(dx < 0 ? 1 : -1);
+  }, {passive:true});
+  window.addEventListener('storage', e => { if (e.key === key) { const n = parseInt(e.newValue, 10); if (!isNaN(n) && n !== i) show(n); } });
+  function fit(){
+    const notes = document.body.classList.contains('show-notes');
+    const availH = window.innerHeight * (notes ? .56 : 1);
+    const s = Math.min(window.innerWidth/1280, availH/720);
+    document.documentElement.style.setProperty('--scale', s);
+    document.documentElement.style.setProperty('--scale-notes', s);
+    document.querySelector('.stage').style.top = notes ? (availH/2) + 'px' : '50%';
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', () => { const n = parseInt((location.hash || '').replace('#',''), 10); if (!isNaN(n) && n-1 !== i) show(n-1); });
+  window.c2k = { show: n => show(n), total, quiet: () => document.body.classList.add('quiet') };
+  fit(); show(i);
+  setTimeout(() => document.body.classList.add('quiet'), 4000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "pass": true,
+  "pngs": [
+    "/Users/andi/OS/.claude/skills/hitl-infographic/samples/hitl-ig-sample-compare-20261001.png"
+  ],
+  "pdf": "/Users/andi/OS/.claude/skills/hitl-infographic/samples/hitl-ig-sample-compare-20261001.pdf",
+  "proof": "/Users/andi/OS/.claude/skills/hitl-infographic/samples/hitl-ig-sample-compare-20261001-proof.png",
+  "size": "1920x1080 @2x",
+  "pages": [
+    {
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "fit_scale": 1,
+        "min_type_px": {
+          "serif": 32,
+          "sans": 23,
+          "mono": 16
+        },
+        "headline_lines": 2,
+        "title_words": 7,
+        "total_words": 62,
+        "title_readable_on_phone": "5/5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,465 @@
+<!doctype html>
+<!--
+  CHAOS-TO-KEYNOTE  ·  Human in the Loop deck template  ·  v2 (2026-09-22)
+
+  Self-contained: no CDN, no images, no web fonts. Uses IBM Plex if installed, system sans otherwise.
+  Fixed 1280x720 stage, scaled to the window, so screen, PNG and PDF are pixel-identical.
+
+  HOW THE AGENT USES THIS FILE
+  - One <section class="slide" data-type="..."> per idea. Types: title | agenda | idea | number | ask | taxi
+  - Every slide MUST contain <aside class="notes"> with the four rows: Say / Don't say / CFO asks / Answer.
+  - Content slides (idea, number, ask) MUST carry data-goal="verbatim goal from 2026-goals.md".
+  - At most ONE element with class="accent" per slide. The orange horizon tick is the deck's chrome, not your accent.
+  - Every <p class="claim"> MUST end with a <span class="evidence"> (number, source, or experience qualifier).
+  - Do not hand-write the horizon line, footer or page numbers: the script injects them.
+  - Fill <title>, the title slide, and data-date on <body>.
+
+  CONTROLS  ← → / space / click halves / swipe · S notes · P presenter window · F fullscreen · Home/End
+  PRINT     File > Print = one slide per 16:9 page. scripts/render-deck.mjs makes PNGs, slides.pdf and a notes handout.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck title</title>
+<meta name="description" content="Human in the Loop keynote built with chaos-to-keynote">
+<style>
+  :root{
+    --navy:#0A1F33;
+    --paper:#FAF6EF;
+    --orange:#E8622C;
+    --ink-70:rgba(10,31,51,.70);
+    --ink-45:rgba(10,31,51,.45);
+    --ink-14:rgba(10,31,51,.14);
+    --paper-70:rgba(250,246,239,.70);
+    --paper-45:rgba(250,246,239,.45);
+    --paper-16:rgba(250,246,239,.16);
+    --sans:"IBM Plex Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+    --w:1280px; --h:720px;
+    --mx:96px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--navy);
+    color:var(--navy);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    overflow:hidden;
+  }
+
+  /* ---------- stage: fixed 16:9, scaled to the viewport ---------- */
+  .stage{
+    position:absolute;left:50%;top:50%;
+    width:var(--w);height:var(--h);
+    transform:translate(-50%,-50%) scale(var(--scale,1));
+    transform-origin:center center;
+  }
+  .slide{
+    position:absolute;inset:0;
+    display:none;
+    flex-direction:column;
+    padding:72px var(--mx) 120px;
+    background:var(--paper);
+    color:var(--navy);
+  }
+  .slide.is-active{display:flex}
+
+  /* ---------- type ---------- */
+  .eyebrow{
+    font-size:16px;font-weight:500;line-height:1.3;
+    color:var(--ink-45);
+    margin-bottom:28px;
+  }
+  h1.thesis{
+    font-size:64px;font-weight:600;line-height:1.06;letter-spacing:-.022em;
+    max-width:18ch;text-wrap:balance;
+  }
+  h2.idea{
+    font-size:54px;font-weight:600;line-height:1.08;letter-spacing:-.02em;
+    max-width:19ch;text-wrap:balance;
+  }
+  .support{
+    margin-top:40px;
+    max-width:640px;
+    display:grid;gap:22px;
+  }
+  .claim{
+    font-size:22px;line-height:1.45;font-weight:400;
+    padding-left:20px;
+    border-left:2px solid var(--ink-14);
+  }
+  .evidence{
+    display:block;margin-top:6px;
+    font-family:var(--mono);font-size:13px;line-height:1.5;
+    color:var(--ink-70);
+  }
+  .accent{color:var(--orange)}
+
+  /* ---------- title (navy) ---------- */
+  .slide[data-type="title"]{background:var(--navy);color:var(--paper);justify-content:flex-end;padding-bottom:150px}
+  .slide[data-type="title"] .eyebrow{color:var(--paper-45)}
+  .slide[data-type="title"] .who{
+    margin-top:44px;font-size:18px;line-height:1.6;color:var(--paper-70);
+  }
+  .slide[data-type="title"] .who strong{color:var(--paper);font-weight:600}
+
+  /* ---------- agenda: a real sequence, so it may be numbered ---------- */
+  .agenda{list-style:none;margin-top:8px;max-width:760px}
+  .agenda li{
+    display:grid;grid-template-columns:56px 1fr;align-items:baseline;
+    padding:18px 0;border-top:1px solid var(--ink-14);
+  }
+  .agenda li:last-child{border-bottom:1px solid var(--ink-14)}
+  .agenda .n{font-family:var(--mono);font-size:15px;color:var(--ink-45);font-variant-numeric:tabular-nums}
+  .agenda .t{font-size:28px;font-weight:500;line-height:1.25}
+
+  /* ---------- number: the one figure IS the slide ---------- */
+  .slide[data-type="number"] .figure{
+    font-size:220px;font-weight:300;line-height:.95;letter-spacing:-.04em;
+    font-variant-numeric:tabular-nums;
+    margin:8px 0 22px -6px;
+  }
+  .slide[data-type="number"] .figure small{font-size:.42em;font-weight:300;letter-spacing:-.02em;margin-left:.06em}
+  .slide[data-type="number"] h2.idea{font-size:34px;max-width:26ch}
+  .slide[data-type="number"] .support{margin-top:24px}
+
+  /* ---------- the ask ---------- */
+  .slide[data-type="ask"] .support{max-width:720px}
+  .slide[data-type="ask"] .claim{border-left-color:var(--navy)}
+
+  /* ---------- ideas from the taxi ---------- */
+  .taxi{list-style:none;margin-top:8px;max-width:780px;display:grid;gap:0}
+  .taxi li{
+    font-size:22px;line-height:1.4;color:var(--ink-70);
+    padding:14px 0 14px 0;border-top:1px solid var(--ink-14);
+  }
+  .taxi li:last-child{border-bottom:1px solid var(--ink-14)}
+  .taxi-note{margin-top:28px;font-size:16px;color:var(--ink-45);max-width:72ch}
+
+  /* ---------- chrome: horizon line + footer (injected) ---------- */
+  .horizon{position:absolute;left:var(--mx);right:var(--mx);bottom:84px;height:1px;background:var(--ink-14)}
+  .horizon .tick{
+    position:absolute;top:-3px;margin-left:-3.5px;width:7px;height:7px;border-radius:50%;
+    background:var(--orange);
+    transition:left .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .foot{
+    position:absolute;left:var(--mx);right:var(--mx);bottom:44px;
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:var(--mono);font-size:12.5px;line-height:1;color:var(--ink-45);
+  }
+  .foot .mark{color:var(--navy);font-family:var(--sans);font-weight:600;font-size:13px}
+  .foot .goal{color:var(--ink-70)}
+  .foot .goal::before{content:"Goal  ";color:var(--ink-45)}
+  .foot .page{font-variant-numeric:tabular-nums}
+  .slide[data-type="title"] .horizon{background:var(--paper-16)}
+  .slide[data-type="title"] .foot,.slide[data-type="title"] .foot .mark{color:var(--paper-45)}
+
+  /* ---------- speaker notes ---------- */
+  .notes{display:none}
+  body.show-notes .stage{--scale:var(--scale-notes,1)}
+  body.show-notes .slide.is-active .notes{
+    display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;
+    max-height:44vh;overflow:auto;
+    background:var(--navy);color:var(--paper);
+    padding:22px 40px 26px;font-size:15px;line-height:1.5;
+    box-shadow:0 -10px 40px rgba(10,31,51,.35);
+  }
+  .notes dl{display:grid;grid-template-columns:110px 1fr;gap:8px 20px;max-width:1100px}
+  .notes dt{font-family:var(--mono);font-size:12px;color:var(--paper-45);padding-top:3px}
+  .notes dd{color:var(--paper)}
+  .notes dd:nth-of-type(3){color:var(--orange)}
+
+  .hint{
+    position:fixed;top:14px;right:18px;z-index:60;
+    font-family:var(--mono);font-size:11px;color:var(--paper-45);
+    opacity:1;transition:opacity .6s;
+  }
+  body.quiet .hint{opacity:0}
+
+  /* ---------- presenter window (?presenter) ---------- */
+  body.presenter{overflow:auto;background:var(--navy);color:var(--paper);padding:40px 48px}
+  body.presenter .stage,body.presenter .hint{display:none}
+  .pv{max-width:1100px;font-size:18px;line-height:1.5}
+  .pv .pv-now{font-family:var(--mono);font-size:13px;color:var(--paper-45);margin-bottom:12px}
+  .pv h1{font-size:34px;font-weight:600;line-height:1.15;letter-spacing:-.015em;margin-bottom:28px;text-wrap:balance}
+  .pv dl{display:grid;grid-template-columns:120px 1fr;gap:14px 24px;font-size:20px}
+  .pv dt{font-family:var(--mono);font-size:13px;color:var(--paper-45);padding-top:5px}
+  .pv dd:nth-of-type(3){color:var(--orange)}
+  .pv .pv-next{margin-top:40px;padding-top:20px;border-top:1px solid var(--paper-16);color:var(--paper-70);font-size:16px}
+  .pv .pv-next b{color:var(--paper);font-weight:500}
+  .pv .pv-clock{position:fixed;top:40px;right:48px;font-family:var(--mono);font-size:28px;font-variant-numeric:tabular-nums;color:var(--paper-70)}
+
+  /* ---------- print: one slide per 16:9 page ---------- */
+  @media print{
+    @page{size:1280px 720px;margin:0}
+    html,body{height:auto;overflow:visible;background:var(--paper)}
+    .hint{display:none}
+    .stage{position:static;transform:none;width:auto;height:auto}
+    .slide{
+      display:flex!important;position:relative;inset:auto;
+      width:1280px;height:720px;page-break-after:always;break-after:page;
+    }
+    .notes{display:none!important}
+  }
+  /* handout mode (scripts/render-deck.mjs --handout): slide + notes on one portrait page */
+  body.handout{overflow:visible;background:#fff}
+  body.handout .stage{position:static;transform:none;width:auto;height:auto}
+  body.handout .hint{display:none}
+  body.handout .hpage{
+    width:210mm;height:297mm;overflow:hidden;padding:14mm 14mm 12mm;
+    background:#fff;color:var(--navy);
+  }
+  body.handout .hpage + .hpage{break-before:page;page-break-before:always}
+  body.handout .frame{
+    width:182mm;overflow:hidden;position:relative;
+    border:1px solid var(--ink-14);
+  }
+  body.handout .frame .slide{
+    display:flex!important;position:absolute;left:0;top:0;inset:auto;
+    width:1280px;height:720px;transform-origin:0 0;
+  }
+  body.handout .hnotes{margin-top:9mm;font-size:11pt;line-height:1.5}
+  body.handout .hnotes .hn-title{font-family:var(--mono);font-size:9pt;color:var(--ink-45);margin-bottom:4mm}
+  body.handout .hnotes dl{display:grid;grid-template-columns:28mm 1fr;gap:2.5mm 5mm}
+  body.handout .hnotes dt{font-family:var(--mono);font-size:9pt;color:var(--ink-45);padding-top:1pt}
+  body.handout .hnotes dd:nth-of-type(3){color:var(--orange)}
+
+  @media (prefers-reduced-motion:reduce){.horizon .tick{transition:none}}
+</style>
+</head>
+<body data-date="22 September 2026">
+<div class="hint">← → navigate · S notes · P presenter · F fullscreen</div>
+
+<div class="stage">
+
+  <!-- ===== 1 · TITLE ===== -->
+  <section class="slide is-active" data-type="title">
+    <p class="eyebrow">Human in the Loop</p>
+    <h1 class="thesis">The deck's thesis in one line: a claim the room can disagree with, not a topic.</h1>
+    <p class="who"><strong>Andreas Horn</strong>, Founder, Human in the Loop<br>Board briefing, 22 September 2026</p>
+    <aside class="notes"><dl>
+      <dt>Say</dt><dd>Open with the thesis and the decision you are driving toward. One breath, then stop.</dd>
+      <dt>Don't say</dt><dd>No apology, no "exciting journey", no roadmap of the roadmap.</dd>
+      <dt>CFO asks</dt><dd>"Why are we talking about this now?"</dd>
+      <dt>Answer</dt><dd>Tie it to a live cost, risk or deadline the CFO already owns.</dd>
+    </dl></aside>
+  </section>
+
+  <!-- ===== 2 · AGENDA ===== -->
+  <section class="slide" data-type="agenda">
+    <p class="eyebrow">Agenda</p>
+    <ol class="agenda">
+      <li><span class="n">1</span><span class="t">Where we are</span></li>
+      <li><span class="n">2</span><span class="t">The problem, in numbers</span></li>
+      <li><span class="n">3</span><span class="t">What I would do</span></li>
+      <li><span class="n">4</span><span class="t">The decision</span></li>
+    </ol>
+    <aside class="notes"><dl>
+      <dt>Say</dt><dd>Four stops, then a decision. Ten minutes to the ask.</dd>
+      <dt>Don't say</dt><dd>Do not read the agenda aloud. Name the arc, move on.</dd>
+      <dt>CFO asks</dt><dd>"How long is this?"</dd>
+      <dt>Answer</dt><dd>"Ten minutes to the ask, then it is your meeting."</dd>
+    </dl></aside>
+  </section>
+
+  <!-- ===== IDEA (duplicate per idea) ===== -->
+  <section class="slide" data-type="idea" data-goal="Newsletter">
+    <p class="eyebrow">The problem, in numbers</p>
+    <h2 class="idea">One idea, stated as a sentence the CFO can agree or disagree with.</h2>
+    <div class="support">
+      <p class="claim">The supporting claim, stated plainly.
+        <span class="evidence">Source: named report or internal metric, 2026</span></p>
+      <p class="claim">A second angle, only if the idea needs one.
+        <span class="evidence">Based on my experience with ~50 enterprise rollouts</span></p>
+    </div>
+    <aside class="notes"><dl>
+      <dt>Say</dt><dd>Lead with the number, then one sentence of context. Then stop talking.</dd>
+      <dt>Don't say</dt><dd>Do not stack a second statistic on top. One number lands, two blur.</dd>
+      <dt>CFO asks</dt><dd>"Where does that figure come from?"</dd>
+      <dt>Answer</dt><dd>Name the source and basis in one line, offer the workings afterwards.</dd>
+    </dl></aside>
+  </section>
+
+  <!-- ===== NUMBER (when one figure carries the idea) ===== -->
+  <section class="slide" data-type="number" data-goal="Newsletter">
+    <p class="eyebrow">The problem, in numbers</p>
+    <div class="figure accent">38<small>%</small></div>
+    <h2 class="idea">What the figure means, in one sentence.</h2>
+    <div class="support">
+      <p class="claim">Context that makes the number honest: basis, period, denominator.
+        <span class="evidence">Source: internal metric, Jan to Aug 2026, n = 1,240</span></p>
+    </div>
+    <aside class="notes"><dl>
+      <dt>Say</dt><dd>Say the number. Pause. Then the one sentence.</dd>
+      <dt>Don't say</dt><dd>Do not round it up in speech. Say what is on the slide.</dd>
+      <dt>CFO asks</dt><dd>"Over what period, and against what baseline?"</dd>
+      <dt>Answer</dt><dd>Period and baseline are on the slide. Repeat them.</dd>
+    </dl></aside>
+  </section>
+
+  <!-- ===== THE ASK (before the taxi) ===== -->
+  <section class="slide" data-type="ask" data-goal="Newsletter">
+    <p class="eyebrow">The decision</p>
+    <h2 class="idea">The single decision I need from this room.</h2>
+    <div class="support">
+      <p class="claim">What, by when, at what cost.
+        <span class="evidence">Payback: N months. Cost of waiting one quarter: named.</span></p>
+    </div>
+    <aside class="notes"><dl>
+      <dt>Say</dt><dd>State the ask as a decision with a number and a date. Then be silent.</dd>
+      <dt>Don't say</dt><dd>Do not soften it into "some thoughts". No joke on this slide.</dd>
+      <dt>CFO asks</dt><dd>"What is the return, and when?"</dd>
+      <dt>Answer</dt><dd>Payback period and the cost of doing nothing, in one breath.</dd>
+    </dl></aside>
+  </section>
+
+  <!-- ===== LAST · IDEAS FROM THE TAXI ===== -->
+  <section class="slide" data-type="taxi">
+    <p class="eyebrow">Ideas from the taxi</p>
+    <ul class="taxi">
+      <li>An idea from the dump that mapped to no stated goal, kept close to how it was said.</li>
+      <li>Another one. Parked, not judged, not developed.</li>
+    </ul>
+    <p class="taxi-note">For future Andreas to decide whether past Andreas was onto something or just tired.</p>
+    <aside class="notes"><dl>
+      <dt>Say</dt><dd>Usually skip in the room. This is your parking lot, not their pitch.</dd>
+      <dt>Don't say</dt><dd>Do not present these as commitments. They map to no goal on purpose.</dd>
+      <dt>CFO asks</dt><dd>"Are any of these funded?"</dd>
+      <dt>Answer</dt><dd>"No. Captured, not proposed."</dd>
+    </dl></aside>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  const params = new URLSearchParams(location.search);
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const key = 'c2k:' + document.title;
+
+  // ---- inject chrome: horizon line + footer on every slide ----
+  slides.forEach((s, k) => {
+    const h = document.createElement('div');
+    h.className = 'horizon';
+    h.innerHTML = '<div class="tick"></div>';
+    const f = document.createElement('div');
+    f.className = 'foot';
+    const goal = s.dataset.goal ? '<span class="goal">' + escapeHtml(s.dataset.goal) + '</span>' : '<span></span>';
+    f.innerHTML = '<span class="mark">Human in the Loop</span>' + goal + '<span class="page">' + String(k+1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0') + '</span>';
+    s.appendChild(h); s.appendChild(f);
+    h.querySelector('.tick').style.left = (total > 1 ? (k/(total-1))*100 : 0) + '%';
+  });
+  function escapeHtml(t){ return t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+  // ---- handout mode: slide + notes per portrait page ----
+  if (params.has('handout')) {
+    document.body.classList.add('handout');
+    const pg = document.createElement('style'); pg.textContent = '@page{size:210mm 297mm;margin:0}'; document.head.appendChild(pg);
+    const stage = document.querySelector('.stage');
+    slides.forEach((s, k) => {
+      const page = document.createElement('div'); page.className = 'hpage';
+      const frame = document.createElement('div'); frame.className = 'frame';
+      const notes = s.querySelector('.notes');
+      const hn = document.createElement('div'); hn.className = 'hnotes';
+      const title = (s.querySelector('h1,h2,.eyebrow') || {}).textContent || '';
+      hn.innerHTML = '<div class="hn-title">Slide ' + (k+1) + ' of ' + total + (title ? '  ·  ' + escapeHtml(title.trim()) : '') + '</div>' + (notes ? notes.innerHTML : '');
+      frame.appendChild(s); page.appendChild(frame); page.appendChild(hn);
+      document.body.appendChild(page);
+    });
+    stage.remove();
+    document.querySelectorAll('.frame').forEach(fr => {
+      const w = fr.getBoundingClientRect().width, sc = w / 1280;
+      fr.style.height = (720 * sc) + 'px';
+      fr.querySelector('.slide').style.transform = 'scale(' + sc + ')';
+    });
+    return;
+  }
+
+  // ---- presenter window ----
+  if (params.has('presenter')) {
+    document.body.classList.add('presenter');
+    const pv = document.createElement('div'); pv.className = 'pv';
+    document.body.appendChild(pv);
+    const t0 = Date.now();
+    function render(){
+      const i = Math.max(0, Math.min(total-1, parseInt(localStorage.getItem(key) || '0', 10)));
+      const s = slides[i], n = slides[i+1];
+      const head = (s.querySelector('h1,h2') || s.querySelector('.eyebrow') || {}).textContent || '';
+      const notes = s.querySelector('.notes');
+      const nextHead = n ? ((n.querySelector('h1,h2') || n.querySelector('.eyebrow') || {}).textContent || '') : 'End of deck';
+      const el = Math.floor((Date.now()-t0)/1000), mm = String(Math.floor(el/60)).padStart(2,'0'), ss = String(el%60).padStart(2,'0');
+      pv.innerHTML = '<div class="pv-clock">' + mm + ':' + ss + '</div>'
+        + '<div class="pv-now">Slide ' + (i+1) + ' of ' + total + (s.dataset.goal ? '  ·  Goal: ' + escapeHtml(s.dataset.goal) : '') + '</div>'
+        + '<h1>' + escapeHtml(head.trim()) + '</h1>'
+        + (notes ? notes.innerHTML : '<p>No notes.</p>')
+        + '<div class="pv-next">Next: <b>' + escapeHtml(nextHead.trim()) + '</b></div>';
+    }
+    window.addEventListener('storage', e => { if (e.key === key) render(); });
+    setInterval(render, 1000);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); bump(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); bump(-1); }
+    });
+    function bump(d){ const i = parseInt(localStorage.getItem(key) || '0', 10); localStorage.setItem(key, String(Math.max(0, Math.min(total-1, i+d)))); render(); }
+    render();
+    return;
+  }
+
+  // ---- navigation ----
+  let i = 0;
+  const fromHash = parseInt((location.hash || '').replace('#',''), 10);
+  if (!isNaN(fromHash)) i = Math.max(0, Math.min(total-1, fromHash-1));
+
+  function show(n){
+    i = Math.max(0, Math.min(total-1, n));
+    slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
+    history.replaceState(null, '', '#' + (i+1));
+    try { localStorage.setItem(key, String(i)); } catch(e){}
+  }
+  function move(d){ show(i+d); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'ArrowDown'){ e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'ArrowUp'){ e.preventDefault(); move(-1); }
+    else if (e.key === 'Home'){ show(0); }
+    else if (e.key === 'End'){ show(total-1); }
+    else if (e.key === 's' || e.key === 'S'){ document.body.classList.toggle('show-notes'); fit(); }
+    else if (e.key === 'f' || e.key === 'F'){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+    else if (e.key === 'p' || e.key === 'P'){ window.open(location.pathname + '?presenter', 'c2k-presenter', 'width=1000,height=720'); }
+  });
+  document.addEventListener('click', e => {
+    if (e.target.closest('.notes') || e.target.closest('.hint')) return;
+    move(e.clientX > window.innerWidth/2 ? 1 : -1);
+  });
+  let tx = null;
+  document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', e => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 40) move(dx < 0 ? 1 : -1);
+  }, {passive:true});
+  window.addEventListener('storage', e => { if (e.key === key) { const n = parseInt(e.newValue, 10); if (!isNaN(n) && n !== i) show(n); } });
+
+  // ---- fit the 1280x720 stage to the window ----
+  function fit(){
+    const notes = document.body.classList.contains('show-notes');
+    const availH = window.innerHeight * (notes ? .56 : 1);
+    const s = Math.min(window.innerWidth/1280, availH/720);
+    document.documentElement.style.setProperty('--scale', s);
+    document.documentElement.style.setProperty('--scale-notes', s);
+    const stage = document.querySelector('.stage');
+    stage.style.top = notes ? (availH/2) + 'px' : '50%';
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', () => { const n = parseInt((location.hash || '').replace('#',''), 10); if (!isNaN(n) && n-1 !== i) show(n-1); });
+  window.c2k = { show: n => show(n), total, quiet: () => document.body.classList.add('quiet') };
+  fit(); show(i);
+  setTimeout(() => document.body.classList.add('quiet'), 4000);
+})();
+</script>
+</body>
+</html>

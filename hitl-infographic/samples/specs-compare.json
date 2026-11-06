@@ -1,0 +1,13 @@
+{
+  "format": "landscape",
+  "slug": "sample-compare",
+  "eyebrow": "Thought loop",
+  "title": "Copilot or agent: choose by the work.",
+  "highlight": "by the work",
+  "blocks": [
+    {"type": "compare", "winner": "right",
+     "left":  {"kicker": "Copilot", "title": "A person does the work", "items": ["AI drafts, the human decides every step", "Value scales with seats", "Risk sits with the user"]},
+     "right": {"kicker": "Agent", "title": "The system does the work", "items": ["AI executes, the human approves checkpoints", "Value scales with volume", "Risk needs an owner and a log"]},
+     "verdict": "Same model. Different operating model."}
+  ]
+}

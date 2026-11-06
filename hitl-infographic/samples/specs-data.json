@@ -1,0 +1,21 @@
+{
+  "format": "portrait",
+  "slug": "sample-data",
+  "eyebrow": "The briefing · Data",
+  "title": "Where the AI budget actually goes.",
+  "lead": "Model spend is the visible line. Integration and change are where the money goes.",
+  "blocks": [
+    {"type": "stats", "highlight": 0, "items": [
+      {"value": "62%", "label": "Integration + data", "note": "Pipelines, access, cleanup"},
+      {"value": "21%", "label": "People + change", "note": "Training, process redesign"},
+      {"value": "17%", "label": "Models + licences", "note": "The line everyone debates"}
+    ]},
+    {"type": "bars", "label": "Time to production, weeks", "highlight": 3, "items": [
+      {"label": "Chat assistant", "value": 4, "display": "4 wks"},
+      {"label": "Document workflow", "value": 9, "display": "9 wks"},
+      {"label": "Customer-facing agent", "value": 16, "display": "16 wks"},
+      {"label": "Multi-system agent", "value": 24, "display": "24 wks"}
+    ]}
+  ],
+  "source": "SAMPLE DATA FOR LAYOUT CALIBRATION, NOT A REAL STUDY"
+}

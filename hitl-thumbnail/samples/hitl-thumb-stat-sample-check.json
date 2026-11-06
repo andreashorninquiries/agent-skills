@@ -1,0 +1,25 @@
+{
+  "pass": true,
+  "errors": [],
+  "warnings": [],
+  "info": {
+    "content_bbox": [
+      128,
+      70,
+      1069,
+      576
+    ],
+    "empty_ratio": 0.935,
+    "ocr_small": [
+      "IHE BRIErLNG",
+      "95%",
+      "OF GENAI PILOTS RETURN NOTHING",
+      "MIT NANDA, 2026",
+      "\u221eo HUMAN IN THE LOOP",
+      "\u2014TANDKEASHUNM",
+      "hitl.es"
+    ]
+  },
+  "file": "/Users/andi/.claude/skills/hitl-thumbnail/samples/hitl-thumb-stat-sample.png",
+  "proof": "/Users/andi/.claude/skills/hitl-thumbnail/samples/hitl-thumb-stat-sample-proof.png"
+}

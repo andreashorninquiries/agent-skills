@@ -1,0 +1,28 @@
+{
+  "pass": true,
+  "pngs": [
+    "/Users/andi/OS/.claude/skills/hitl-infographic/samples/hitl-ig-sample-steps-20261001.png"
+  ],
+  "pdf": "/Users/andi/OS/.claude/skills/hitl-infographic/samples/hitl-ig-sample-steps-20261001.pdf",
+  "proof": "/Users/andi/OS/.claude/skills/hitl-infographic/samples/hitl-ig-sample-steps-20261001-proof.png",
+  "size": "1080x1350 @2x",
+  "pages": [
+    {
+      "pass": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "fit_scale": 0.92,
+        "min_type_px": {
+          "serif": 33.1,
+          "sans": 22.1,
+          "mono": 15.6
+        },
+        "headline_lines": 3,
+        "title_words": 8,
+        "total_words": 103,
+        "title_readable_on_phone": "5/5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "format": "portrait",
+  "slug": "sample-steps",
+  "eyebrow": "Agentic AI · Field guide",
+  "title": "From AI pilot to production in five moves.",
+  "highlight": "production",
+  "lead": "Most pilots stall between the demo and the workflow.",
+  "blocks": [
+    {"type": "steps", "items": [
+      {"title": "Pick one workflow, not a use case", "text": "A named process with an owner, a volume and a cost."},
+      {"title": "Measure the baseline first", "text": "Cycle time, error rate, hours. Before anyone builds."},
+      {"title": "Design the human checkpoint", "text": "Decide where a person approves, edits or overrides."},
+      {"title": "Ship to ten real users", "text": "Real data, real stakes, a two-week loop."},
+      {"title": "Run it like a product", "text": "An owner, a backlog, a cost line, a kill switch."}
+    ]},
+    {"type": "callout", "kicker": "The rule", "text": "If nobody owns the workflow, nobody owns the result."}
+  ]
+}

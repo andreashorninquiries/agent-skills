@@ -1,0 +1,22 @@
+[
+ {"layout":"statement","slug":"statement","date":"sample","eyebrow":"THOUGHT LOOP",
+  "headline":"The honest math behind AI agents.","highlight":"honest math",
+  "deck":"What the pilot budget never shows."},
+ {"layout":"stat","slug":"stat","date":"sample","eyebrow":"THE BRIEFING",
+  "stat":{"value":"95%","label":"OF GENAI PILOTS RETURN NOTHING","note":"MIT NANDA, 2026"}},
+ {"layout":"frame","slug":"frame","date":"sample","eyebrow":"HANDS ON",
+  "headline":"I gave Claude Code taste.","highlight":"taste","deck":"Three files did it.",
+  "image":"/Users/andi/.claude/skills/hitl-thumbnail/samples/_shot.png","image_fit":"contain"},
+ {"layout":"versus","slug":"versus","date":"sample","eyebrow":"HEAD TO HEAD",
+  "headline":"Not what you'd expect.",
+  "versus":{"left":{"kicker":"ANTHROPIC","title":"Fable 5","note":"Long agentic runs"},
+            "mid":"vs","right":{"kicker":"OPENAI","title":"GPT-5.6","note":"Raw speed"}}},
+ {"layout":"ladder","slug":"ladder","date":"sample","eyebrow":"THOUGHT LOOP",
+  "headline":"The 7 levels of AI.",
+  "rows":[{"n":"01","title":"Chat","meta":"MOST PEOPLE STOP HERE"},
+          {"n":"04","title":"Agents with tools","meta":"THE JUMP"},
+          {"n":"07","title":"Operating capability","meta":"THE GOAL"}]},
+ {"layout":"statement","slug":"dark-announcement","date":"sample","surface":"dark",
+  "eyebrow":"COHORT 2","headline":"Doors close Friday.","highlight":"Friday",
+  "deck":"Four weeks, live, 30 seats.","mark":true}
+]

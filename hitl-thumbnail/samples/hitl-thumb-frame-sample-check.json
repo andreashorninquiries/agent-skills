@@ -1,0 +1,32 @@
+{
+  "pass": true,
+  "errors": [],
+  "warnings": [],
+  "info": {
+    "content_bbox": [
+      128,
+      94,
+      1072,
+      576
+    ],
+    "headline_words": 5,
+    "headline_chars": 25,
+    "empty_ratio": 0.947,
+    "ocr_small": [
+      "HANDS ON",
+      "1 gave",
+      "Claude",
+      "Code taste.",
+      "Three files did it.",
+      "HUMAN IN THE LOOP",
+      "\u2014TANDKEASHUNM",
+      "\u0e3f\u00f2\u1ee7\u01108",
+      "aaana",
+      "banan",
+      "hitl.es"
+    ],
+    "headline_words_readable_at_350px": "5/5"
+  },
+  "file": "/Users/andi/.claude/skills/hitl-thumbnail/samples/hitl-thumb-frame-sample.png",
+  "proof": "/Users/andi/.claude/skills/hitl-thumbnail/samples/hitl-thumb-frame-sample-proof.png"
+}

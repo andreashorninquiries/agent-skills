@@ -1,0 +1,56 @@
+# Unsupported superlatives and hype. One per line, case-insensitive, matched as whole words or phrases.
+# Lines starting with # are comments. The lint fails the deck if any of these appear in slide text.
+game-changer
+game changer
+game-changing
+revolutionary
+revolutionize
+revolutionise
+world-class
+best-in-class
+best in class
+cutting-edge
+cutting edge
+state-of-the-art
+state of the art
+next-generation
+next generation
+seamless
+seamlessly
+supercharge
+supercharged
+unlock
+unlocks
+unlocking
+unleash
+unleashing
+transformative
+transformational
+disruptive
+paradigm shift
+paradigm-shift
+groundbreaking
+ground-breaking
+unprecedented
+exponential
+10x
+skyrocket
+skyrocketing
+massive
+huge
+incredible
+amazing
+holistic
+synergy
+synergies
+empower
+empowering
+frictionless
+effortless
+turnkey
+future-proof
+delve
+navigate the landscape
+in today's fast-paced
+it's not just
+tapestry

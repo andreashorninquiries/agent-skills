@@ -1,0 +1,35 @@
+{
+  "pass": true,
+  "errors": [],
+  "warnings": [],
+  "info": {
+    "content_bbox": [
+      128,
+      74,
+      1072,
+      576
+    ],
+    "headline_words": 5,
+    "headline_chars": 19,
+    "empty_ratio": 0.951,
+    "ocr_small": [
+      "THOUGHT LOOP",
+      "The 7 levels of AI.",
+      "01",
+      "Chat",
+      "04",
+      "Agents with tools",
+      "07",
+      "Operating capability",
+      "oo HUMAN IN THE LOOP",
+      "\u2014 BY ANDREAS HORN",
+      "MOST PEOPLE STOP HERE",
+      "THE JUMF",
+      "THE GOAL",
+      "hitl.es"
+    ],
+    "headline_words_readable_at_350px": "5/5"
+  },
+  "file": "/Users/andi/.claude/skills/hitl-thumbnail/samples/hitl-thumb-ladder-sample.png",
+  "proof": "/Users/andi/.claude/skills/hitl-thumbnail/samples/hitl-thumb-ladder-sample-proof.png"
+}

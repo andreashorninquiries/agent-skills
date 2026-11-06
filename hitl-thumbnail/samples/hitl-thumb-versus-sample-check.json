@@ -1,0 +1,34 @@
+{
+  "pass": true,
+  "errors": [],
+  "warnings": [],
+  "info": {
+    "content_bbox": [
+      128,
+      60,
+      1069,
+      576
+    ],
+    "headline_words": 5,
+    "headline_chars": 22,
+    "empty_ratio": 0.956,
+    "ocr_small": [
+      "HEAD TO HEAD",
+      "Not what",
+      "you'd expect.",
+      "ANTHROPIC",
+      "Fable 5",
+      "Long agentic runs",
+      "\u221eo HUMAN IN THE LOOP",
+      "\u2014BTANUKEAS HUNN",
+      "VS",
+      "OPENAI",
+      "GPT-5.6",
+      "Raw speed",
+      "hitl.es"
+    ],
+    "headline_words_readable_at_350px": "5/5"
+  },
+  "file": "/Users/andi/.claude/skills/hitl-thumbnail/samples/hitl-thumb-versus-sample.png",
+  "proof": "/Users/andi/.claude/skills/hitl-thumbnail/samples/hitl-thumb-versus-sample-proof.png"
+}
