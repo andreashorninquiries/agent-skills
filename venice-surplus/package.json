@@ -1,0 +1,14 @@
+{
+  "name": "venice-surplus",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prototype marketplace for spare AI inference and compute capacity (test balances only)",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node scripts/seed.js",
+    "demo": "node scripts/demo.js",
+    "test": "node --test test/*.test.js"
+  }
+}
