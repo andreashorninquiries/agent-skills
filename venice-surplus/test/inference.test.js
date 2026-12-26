@@ -254,7 +254,7 @@ const untilAborted = (signal) => new Promise((_, reject) => {
   signal.addEventListener('abort', () => reject(signal.reason), { once: true });
 });
 
-test('buyer abort mid-stream bills delivered tokens and spares the offer', async () => {
+test('buyer abort mid-stream bills the prompt and delivered tokens and spares the offer', async () => {
   const buyer = new AbortController();
   const t = setup({ chat: async ({ onChunk, signal }) => {
     onChunk(chunk('abcd'));
@@ -263,11 +263,13 @@ test('buyer abort mid-stream bills delivered tokens and spares the offer', async
   } });
   const meta = await t.run({ stream: true }, { signal: buyer.signal });
   assert.equal(meta.status, 'partial');
-  assert.equal(meta.cost_uusd, 4);
+  assert.equal(t.row().prompt_tokens, t.state.rank.promptTokens);
+  assert.equal(t.row().completion_tokens, 4);
+  assert.equal(meta.cost_uusd, t.state.rank.promptTokens + 4);
   assert.equal(t.chunks.length, 1);
   assert.deepEqual(t.state.failures, []);
   assert.equal(t.row().error_code, 'client_closed_request');
-  t.assertReleased(4);
+  t.assertReleased(meta.cost_uusd);
 });
 
 test('buyer abort before output costs nothing and stops failover', async () => {

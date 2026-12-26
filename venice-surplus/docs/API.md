@@ -94,6 +94,7 @@ With `"stream": true` the reply is server-sent events ending in `data: [DONE]`. 
 `"stream_options": {"include_usage": true}` for a final usage chunk. Streams have no cost header; look the request up
 in `GET /api/requests`. An error before any output is a normal JSON error. If the upstream fails midway, the
 stream carries a `data: {"error": ...}` event and ends without `[DONE]`. The request is then `partial` and only delivered output is charged.
+If you disconnect after output has started, you pay for the prompt and the delivered output.
 
 ### GET /api/requests
 

@@ -38,7 +38,7 @@ All synchronous unless marked async.
   `refCost(model, prompt, completion)`, `normalizeUsage(upstreamUsage, {promptEstimate, completionText})`-> `{prompt_tokens, completion_tokens, estimated}`; upstream usage is untrusted: clamp to prompt estimate and requested max.
 - router `createRouter`: `rank(modelId, {promptTokens, maxTokens, excludeSellerId, max_price?})` -> available candidates by expected cost, ties by latency then id. Buyers never route to their own offers.
 - inference `createInference` async: `run({user, key, body, signal, onChunk})`. body = OpenAI chat completion request. Creates request row, holds max cost once at the most expensive attempted candidate,
-  tries up to 3 candidates; failover only BEFORE any chunk reached the buyer; settles actual cost; failed requests cost 0; interrupted streams are `partial` and bill delivered tokens only.
+  tries up to 3 candidates; failover only BEFORE any chunk reached the buyer; settles actual cost; failed requests cost 0; interrupted streams are `partial` and bill delivered tokens, plus the prompt when the buyer disconnected.
   Non-stream returns `{response, meta}`; stream calls `onChunk(object)` and returns meta. meta=`{request_id, offer_id, cost_uusd, ref_cost_uusd}`. Always releases slot, reservation and hold. `listForBuyer(userId)`, `listForSeller(userId)` (no buyer identity).
 - compute `createCompute`: `createListing(sellerId,input)`, `updateListing`, `setListingStatus`, `listMine`, `search({gpu_model, region, min_vram_gb, max_price_uusd_per_hour, units, sort})` -> public rows with `units_available`, no seller id.
 - leases `createLeases`: `start(buyerId,{listing_id,units,hours,image})` atomically checks units, holds full price, calls provisioner; `stop(userId,id)` buyer or seller;

@@ -10,8 +10,7 @@ and [Before real money](#before-real-money).
 
 ## Run it
 
-Needs Node 22.13 or later; 22.16 is better, because older versions can leave some of an offer's daily capacity
-reserved until restart if a database write fails during billing.
+Needs Node 22.16 or later.
 There are no npm dependencies, so there is nothing to install.
 
 ```sh
@@ -20,6 +19,9 @@ npm run seed    # optional: demo sellers, mock offers, compute listings (safe to
 npm start       # http://127.0.0.1:8787
 npm test
 ```
+
+`VENICE_API_KEY=... npm run check:venice` buys two tiny completions from the real Venice API through an in-memory
+marketplace, to test the connection. It spends a little of that key's Venice credit.
 
 The first `seed` or `start` creates `data/spare.db` and `data/vault.key`. The vault key encrypts sellers' upstream
 API keys: if you lose it, they cannot be read again. Delete `data/` to start over.
@@ -106,7 +108,7 @@ browser UI (public/)   OpenAI clients   curl
 2. The highest possible cost among up to three candidates is held from the buyer's balance.
 3. Candidates are tried in order. Moving to the next one is only possible before any output has reached the buyer.
 4. The actual cost is charged and the rest of the hold is returned. Failed requests cost nothing. An interrupted
-   stream bills only the output that was delivered.
+   stream bills the output that was delivered, plus the prompt if it was the buyer who disconnected.
 
 **A lease** checks free units, holds the full price, and calls the provisioner. When it is stopped or expires, the
 buyer pays per started minute (at least one) and the rest is returned. The server closes expired leases every 30 seconds.
@@ -161,8 +163,8 @@ Technical limits to fix as well:
   one server process per database.
 - `fetch` resolves an upstream hostname again after the safety check, so DNS rebinding is narrowed, not prevented.
   Use an egress firewall that blocks private ranges.
-- A buyer who disconnects just before a stream finishes pays for the delivered output but not the prompt, while the
-  seller's quota is spent. This follows the contract; whether to charge the prompt is a product decision.
+- When a buyer disconnects midway, token counts are estimated from text length (about 4 bytes per token). A buyer who
+  leaves before any output arrives pays nothing, although the seller may already have spent quota on the prompt.
 - One person can register many accounts. Each new seller account with a broken offer can fail a few buyer requests
   before it is avoided. Compute listings per seller are not limited, and search shows at most 200.
 - There is no TLS, account recovery, email check or limit on registrations beyond the rate limit. The server listens

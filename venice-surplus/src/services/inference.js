@@ -238,8 +238,10 @@ export function createInference(ctx, deps = {}) {
         if (buyerGone) throw new AppError(499, 'client_closed_request', 'Buyer disconnected');
         return { error, rejected };
       }
-      // Interrupted stream: only output the buyer received is billed, not the prompt.
-      const usage = { prompt_tokens: 0, completion_tokens: text ? measure(job, null, text).completion_tokens : 0 };
+      // Interrupted stream: delivered output is billed. The prompt is billed only when the buyer left, otherwise
+      // leaving just before the end would be a way to get it for free. No output delivered means no charge.
+      const usage = text ? measure(job, null, text) : { prompt_tokens: 0, completion_tokens: 0 };
+      if (!buyerGone) usage.prompt_tokens = 0;
       const code = buyerGone ? 'client_closed_request' : 'upstream_interrupted';
       const meta = settle(job, offer, held, usage, 'partial', code);
       if (!buyerGone) {
